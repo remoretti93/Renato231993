@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>MFC 3 — Revisão de prova (amostra)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ CAPA ============ -->
+<section class="cover">
+  <div class="diag"></div>
+  <div class="line">RENATO MORETTI · T1 USCS · MFC 3</div>
+</section>
+
+<!-- ============ SUMÁRIO + COMO ESTUDAR ============ -->
+<section class="page-break">
+  <h1 class="sec">Sumário</h1>
+  <table class="sumtab">
+    <tr><td><b>Partes fixas</b></td><td class="pg"></td></tr>
+    <tr><td>Mapa de recorrência</td><td class="pg">3</td></tr>
+    <tr><td>Os 40 fatos que mais caem</td><td class="pg">4</td></tr>
+    <tr><td>1 · Asma ★★★</td><td class="pg">6</td></tr>
+    <tr><td>2 · DPOC ★★★</td><td class="pg">12</td></tr>
+    <tr><td>3 · Cardiopatia isquêmica ★★★</td><td class="pg">18</td></tr>
+    <tr><td>4 · Doença renal crônica ★★</td><td class="pg">23</td></tr>
+    <tr><td>5 · Fibrilação atrial e anticoagulação ★★★</td><td class="pg">26</td></tr>
+    <tr><td>6 · Doença arterial periférica ★★</td><td class="pg">31</td></tr>
+    <tr><td>7 · TVP e insuficiência venosa ★★</td><td class="pg">35</td></tr>
+    <tr><td>8 · Dislipidemias ★★★</td><td class="pg">38</td></tr>
+    <tr><td>9 · Tireoide ★★</td><td class="pg">44</td></tr>
+    <tr><td>10 · Infecções respiratórias ★★★</td><td class="pg">49</td></tr>
+    <tr><td>11 · Infecção do trato urinário ★★</td><td class="pg">54</td></tr>
+    <tr><td>12 · Tuberculose ★★</td><td class="pg">58</td></tr>
+    <tr><td>13 · Sífilis e HIV ★★★</td><td class="pg">62</td></tr>
+    <tr><td>14 · Hepatites virais ★★</td><td class="pg">68</td></tr>
+    <tr><td>15 · Parasitoses intestinais ★★</td><td class="pg">72</td></tr>
+    <tr><td>Divergências diretriz × lousa × v28</td><td class="pg">76</td></tr>
+    <tr><td>Gabarito comentado (51 questões)</td><td class="pg">77</td></tr>
+    <tr><td>Simulado-relâmpago · Glossário de siglas</td><td class="pg">80</td></tr>
+  </table>
+
+  <div class="box box-def">
+    <div class="lbl">Como estudar com esta apostila</div>
+    <div class="bd">
+      <ul>
+        <li><b>D0:</b> ler o capítulo e fazer o autoteste sem olhar.</li>
+        <li><b>D1:</b> refazer só os autotestes e redesenhar de memória o fluxograma principal.</li>
+        <li><b>D3:</b> simulado-relâmpago + revisar os erros.</li>
+        <li><b>D7:</b> "Os 40 fatos" + gabarito comentado.</li>
+        <li><b>Véspera:</b> só "Os 40 fatos", "Divergências" e pegadinhas.</li>
+      </ul>
+      <p><b>Cores do marca-texto:</b>
+        <span class="hl-y">amarelo = dado de prova/critério</span>;
+        <span class="hl-r">vermelho = alerta</span>;
+        <span class="hl-g">verde = valor normal/conduta correta</span>;
+        <span class="hl-b">azul = definição/mecanismo</span>.</p>
+      <p class="small muted">Aviso: o gabarito das provas é <b>proposto</b> (não há gabarito oficial). Diretrizes conferidas em 08/12/2026.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAPÍTULO 1 — ASMA ============ -->
+<section class="page-break">
+  <div class="chap-open">
+    <div class="chap-num">1</div>
+    <div class="chap-title">Asma</div>
+    <div class="stars">★★★</div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ui-h">Neste capítulo</div>
+      Diagnóstico e controle; etapas do GINA (Global Initiative for Asthma) e ajuste; crise na UBS e quando encaminhar.</div>
+    <div class="card"><div class="ui-h">Cai assim</div>
+      A4 e C2 (subir etapa no não controlado); B1 (tratamento inicial); C-D1 (etapa pela frequência — dissertativa); B-D3 (asma + DPOC — dissertativa).</div>
+  </div>
+
+  <!-- Fluxograma 1-1 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Sintomas respiratórios variáveis (sibilância, dispneia, tosse, aperto; pior à noite e com gatilhos)</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Espirometria com prova broncodilatadora: ↑ VEF₁ (ou CVF) ≥ 12% <b>e</b> ≥ 200 mL?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-do">Asma confirmada</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-q">Não exclui: repetir na crise / broncoprovocação</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">Iniciar CI-formoterol conforme a frequência:<br>
+        &lt; 3–5 dias/sem → etapas 1–2 (sob demanda) · maioria dos dias ou despertar ≥ 1x/sem → etapa 3 (MART baixa) · diário + despertar + função baixa → etapa 4 (MART média)</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Após ~4 semanas: quantos dos 4 critérios de controle?</div>
+      <div class="fc-row">
+        <div><div class="fc-arrow"><small>0</small></div><div class="fc-node fc-do">Manter; descer após 2–3 meses</div></div>
+        <div><div class="fc-arrow"><small>1–2</small></div><div class="fc-node fc-q">Revisar técnica, adesão, gatilhos</div></div>
+        <div><div class="fc-arrow"><small>3–4</small></div><div class="fc-node fc-do">Revisar e subir etapa</div></div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-alert">Etapa 5 ou suspeita de asma grave → encaminhar. Sinais de gravidade na crise → emergência.</div>
+    </div>
+    <div class="leg">Fluxograma 1-1 — Do sintoma ao ajuste de etapa. Elaboração própria. Fontes: GINA 2025/2026; aula.</div>
+  </div>
+
+  <h2>Nível 1</h2>
+  <div class="box box-prova">
+    <div class="lbl">Alto rendimento em prova</div>
+    <div class="bd">
+      <p><b>Diagnóstico.</b> Sintomas variáveis + limitação variável do fluxo. Espirometria <b>com prova broncodilatadora</b>: positiva se <span class="hl-y">↑ VEF₁ (volume expiratório forçado no 1º segundo) ou CVF (capacidade vital forçada) ≥ 12% <b>e</b> ≥ 200 mL</span> (GINA 2026). Peça por escrito "espirometria com prova broncodilatadora".</p>
+      <p><span class="hl-r">Espirometria normal não exclui asma</span>; próximo passo teórico: broncoprovocação.</p>
+      <p><b>Controle (últimas 4 semanas) — 4 perguntas:</b> sintomas diurnos &gt; 2x/sem? despertar noturno? alívio &gt; 2x/sem? limitação de atividade? <span class="hl-y">0 = controlada; 1–2 = parcial; 3–4 = não controlada.</span></p>
+    </div>
+  </div>
+
+  <div class="box box-conduta">
+    <div class="lbl">Conduta — tratamento (GINA 2026, Trilha 1 preferida)</div>
+    <div class="bd">
+      <p><span class="hl-r">NUNCA SABA (β2-agonista de curta ação) isolado</span>, nem em sintomas raros.</p>
+      <ul>
+        <li>Etapas 1–2: CI (corticoide inalatório)-formoterol em dose baixa sob demanda.</li>
+        <li>Etapa 3: MART (manutenção e alívio com o mesmo inalador CI-formoterol) dose baixa.</li>
+        <li>Etapa 4: MART dose média.</li>
+        <li>Etapa 5: encaminhar (LAMA [antimuscarínico de longa ação], fenotipagem, biológicos; CI-LABA [β2 de longa ação] dose alta por no máximo 3–6 meses).</li>
+        <li>Trilha 2 (alternativa): CI + SABA de alívio (o SABA sempre acompanhado de CI).</li>
+      </ul>
+      <p><b>Etapa inicial pela frequência</b> (GINA 2025/2026, Tab. 3): infrequentes ou &lt; 3–5 dias/sem → CI-formoterol baixa dose sob demanda; maioria dos dias <b>ou</b> despertar ≥ 1x/sem <b>ou</b> função baixa → MART baixa (etapa 3); diários + despertar ≥ 1x/sem + função baixa → MART média (etapa 4); início durante exacerbação → tratar a crise e iniciar MART média.</p>
+      <p><b>Antes de subir etapa:</b> técnica inalatória (falha mais comum), adesão, exposições (ambiental e ocupacional), comorbidades (rinite). Crise "do nada" em aderente → <i>step-up</i>; crise com gatilho claro → controlar o gatilho. Reavaliar ~4 semanas após subir; considerar descer após 2–3 meses de controle.</p>
+      <p><b>Asma + DPOC:</b> <span class="hl-y">CI é obrigatório</span> (nunca LABA/LAMA sem CI); eosinófilos ≥ 300 reforçam o CI.</p>
+    </div>
+  </div>
+
+  <div class="box box-alerta">
+    <div class="lbl">Alerta — crise</div>
+    <div class="bd">
+      <p>Gravidade: fala entrecortada, uso de musculatura acessória, SpO₂ baixa, <span class="hl-r">tórax silencioso (ausência de sibilos NÃO é melhora)</span>, cianose, bradicardia/bradipneia (exaustão), alteração de consciência → emergência. Leve/moderada: SABA em jatos com espaçador repetido + corticoide sistêmico, reavaliar; resolvida: medidas não farmacológicas, plano de manutenção/alívio e retorno.</p>
+    </div>
+  </div>
+
+  <table>
+    <caption>Tabela 1-1 — Faixas de dose diária de budesonida no adulto (GINA 2026, Tab. 6). Elaboração própria.</caption>
+    <tr><th>Faixa</th><th>Dose diária de budesonida</th></tr>
+    <tr><td>Baixa</td><td>200–400 µg</td></tr>
+    <tr><td>Média</td><td>&gt; 400–800 µg</td></tr>
+    <tr><td>Alta</td><td>&gt; 800 µg</td></tr>
+  </table>
+  <p class="small">Budesonida-formoterol 200/6 µg por inalação; <span class="hl-y">máximo 12 inalações/dia no MART</span>. Dica do professor: não decorar todas as faixas — saber qual bombinha, quantos µg por jato e quantos jatos/dia para calcular a dose diária.</p>
+
+  <h2>Nível 2</h2>
+  <ul class="small">
+    <li>Gestante asmática: vigilância a cada 4–6 semanas; asma mal controlada traz mais risco fetal que a medicação.</li>
+    <li>Medidas não farmacológicas: parar tabagismo, controle ambiental (ácaros, poeira, fumaça), atividade física, peso, tratar rinite, vacinas.</li>
+  </ul>
+
+  <!-- Fluxograma 1-2 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Crise de asma na UBS (unidade básica de saúde)</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Sinais de gravidade? (fala entrecortada, tórax silencioso, cianose, SpO₂ baixa, exaustão, confusão)</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-alert">O₂, SABA + ipratrópio, corticoide, transferir via SAMU</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-do">SABA com espaçador repetido + corticoide sistêmico; reavaliar em 1 h</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Melhorou?</div>
+      <div class="fc-row">
+        <div><div class="fc-arrow"><small>SIM</small></div><div class="fc-node fc-do">Alta com plano (CI-formoterol), técnica, retorno em ~1 semana</div></div>
+        <div><div class="fc-arrow"><small>NÃO</small></div><div class="fc-node fc-alert">Transferir</div></div>
+      </div>
+    </div>
+    <div class="leg">Fluxograma 1-2 — Crise de asma na UBS. Elaboração própria. Fontes: aula, v28.</div>
+  </div>
+
+  <div class="box box-diverg">
+    <div class="lbl">Diretriz × prova (C-D1)</div>
+    <div class="bd">
+      <p>Pelo GINA 2025/2026, <b>3x/semana + despertar 1x/semana → etapa 3</b> (o despertar semanal define). Se o professor contar só a frequência diurna, a resposta seria etapa 2. Trazer as duas leituras.</p>
+    </div>
+  </div>
+
+  <div class="box box-caso">
+    <div class="lbl">Caso que caiu (C2)</div>
+    <div class="bd">
+      <p>Homem, 45 anos, já em budesonida 400 µg + formoterol 12 µg 2x/dia há 4 meses, técnica e adesão boas, sintomas quase diários, 2 despertares/semana, exposição a poeira no trabalho.</p>
+      <p><b>Resposta (A):</b> <span class="hl-g">subir para dose média no esquema MART</span>, após confirmar exposição ocupacional e afastar outras causas.</p>
+      <p class="small">B erra: CI isolado em dose alta tira o LABA sem motivo. C erra: não há infecção. D erra: reduzir CI piora o controle.</p>
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <div class="lbl">Pegadinhas do professor</div>
+    <div class="bd"><p>Tórax silencioso; espirometria normal não exclui; pedir sempre "com prova broncodilatadora"; escalonar semanalmente a cada queixa é erro grave; não existe mais SABA isolado.</p></div>
+  </div>
+
+  <div class="box box-mnemonico">
+    <div class="lbl">Mnemônico</div>
+    <div class="bd"><p>"Dia–Noite–Alívio–Atividade" (as 4 perguntas do controle).</p></div>
+  </div>
+
+  <div class="box box-autoteste">
+    <div class="lbl">Autoteste</div>
+    <div class="bd">
+      <ol class="small">
+        <li>Critério de prova broncodilatadora positiva?</li>
+        <li>3 de 4 critérios de controle presentes — conduta?</li>
+        <li>Sintomas na maioria dos dias com despertar semanal: etapa inicial?</li>
+        <li>Por que não SABA isolado?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="answers">
+    <b>Respostas do autoteste:</b> (1) ↑ VEF₁ ≥ 12% e ≥ 200 mL. (2) Não controlada: revisar técnica/adesão/gatilhos e subir etapa. (3) Etapa 3, MART em dose baixa. (4) Aumenta o risco de crise grave e morte; todo alívio deve conter CI.
+  </div>
+</section>
+
+<!-- ============ PÁGINA DE DIVERGÊNCIAS (amostra: subconjunto) ============ -->
+<section class="page-break">
+  <h1 class="sec">Divergências diretriz × lousa × v28 que mudam a resposta</h1>
+  <p class="small muted">Regra da apostila: a resposta de prova (gabarito proposto) e a diretriz mais recente aparecem lado a lado quando divergem; nunca se escolhe em silêncio. <i>(Amostra: subconjunto para aprovação do formato; a versão final traz as 29.)</i></p>
+  <table>
+    <tr><th style="width:16%">Tema</th><th>Diretriz atual (08/12/2026)</th><th>Lousa / v28 / prova</th></tr>
+    <tr><td>Asma — prova BD</td><td>GINA 2026 mantém ≥ 12% <b>e</b> ≥ 200 mL; rejeita ERS/ATS 2022 (&gt; 10% do previsto)</td><td>Se a questão citar a ERS/ATS 2022, a resposta muda</td></tr>
+    <tr><td>Asma — step-down</td><td>Considerar após 2–3 meses de controle (GINA 2026)</td><td>v28 não dá prazo; "4 em 4 semanas" não é do GINA</td></tr>
+    <tr><td>DPOC — grupo E</td><td>Basta <b>1 exacerbação moderada</b> (mudança da GOLD 2026)</td><td>v28 atribui à GOLD 2027; lousa "LAMA ou LABA" no grupo A</td></tr>
+    <tr><td>DPOC — ATB exacerbação</td><td>5 dias (GOLD 2026); corticoide até 5 dias</td><td>Prova/lousa: "5–7 dias"</td></tr>
+    <tr><td>SRAG</td><td>Notificar no <b>SIVEP-Gripe</b> (24 h); SpO₂ ≤ 94%, febre não obrigatória (NT 11/2026)</td><td>v28: SINAN e febre &gt; 38 °C; lousa "&lt; 94%" e "até 3º dia"</td></tr>
+    <tr><td>FA — cardioversão</td><td>Corte de <b>24 h</b>; anticoagular ≥ 4 semanas depois em todos (SBC/ESC 2024–25)</td><td>v28 usa 48 h e omite as 4 semanas</td></tr>
+    <tr><td>FA — escore de AVC</td><td>Brasil (SBC 2025): <b>CHA₂DS₂-VA</b> (sem ponto por sexo)</td><td>Prova C10 e lousa usam CHA₂DS₂-VASc</td></tr>
+    <tr><td>ITB (DAP)</td><td>1,00–1,40 normal; &gt; 1,40 não compressível (AHA/ACC 2024)</td><td>Lousa: 0,91–1,29 normal; &gt; 1,3 não compressível</td></tr>
+    <tr><td>Dislipidemia — LDL</td><td>SBC 2025: combinação desde o início; Martin/Hopkins para todos</td><td>Escalonamento em degraus; "Friedewald inválido &gt; 400"</td></tr>
+    <tr><td>TARV na TB-HIV</td><td>Iniciar em <b>até 7 dias</b> (todos); meningite TB 4ª–6ª sem</td><td>v28: "2 sem se CD4 &lt; 50 / 8 sem nos demais" (superado)</td></tr>
+    <tr><td>Hepatite B crônica</td><td>PCDT 2023: DNA ≥ 2.000 (qualquer HBeAg) + ALT ≥ 1,5× LSN</td><td>v28: 20.000/2.000 + 2× LSN (cortes antigos)</td></tr>
+    <tr><td>Estrongiloidíase (albendazol)</td><td>400 mg 2x/dia por 7 dias (CDC/SBP); ivermectina 1ª escolha</td><td>v28/lousa: 400 mg/dia por 3 dias</td></tr>
+    <tr><td>Amebíase</td><td>Metronidazol + <b>amebicida luminal</b> obrigatório (CDC/SBP)</td><td>v28 dispensa o luminal</td></tr>
+    <tr><td>H. pylori</td><td>V Consenso 2026: quádrupla com bismuto 1ª linha; testar e tratar ≤ 45 anos</td><td>Ausente na v28 e na lousa</td></tr>
+  </table>
+</section>
+
+</body>
+</html>
