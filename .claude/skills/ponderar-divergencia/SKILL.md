@@ -19,9 +19,10 @@ em silêncio.
 - `apostila-mfc3/fonte/MFC3_Documento-mestre_da_revisao.md` — conteúdo aprovado; cada capítulo tem caixa `DIRETRIZ × PROVA`.
 - `apostila-mfc3/fonte/MFC3_Fontes_da_conferencia.md` — tabelas verif_1 a verif_4 (v28 × lousa × diretriz, com veredito e links) e as listas "Divergências que mudam a resposta de prova".
 - Só use valores/cortes/doses/refs que estejam nesses arquivos. Faltou → escreva **"pendente"** e liste no fim.
+- Se um arquivo-fonte não estiver disponível, ou a divergência não constar das listas verif_1..4, **não deduza**: trate o ponto como "pendente" e diga que precisa de conferência manual.
 
 ## Passo 1 — Rotular cada afirmação pela fonte
-`[Gabarito/Prova <código>]` (proposto, não oficial) · `[Prof.]` (ênfase nos resumos Plaud = **Nível 1**, sempre entra) · `[Lousa]` · `[v28 p.]` (apostila-base, pode estar desatualizada) · `[Diretriz <nome ano>]`.
+`[Gabarito/Prova <código>]` (`<código>` = id da questão/prova; proposto, não oficial) · `[Prof.]` (ênfase nos resumos Plaud = **Nível 1**, sempre entra) · `[Lousa]` · `[v28 p.]` (apostila-base, pode estar desatualizada) · `[Diretriz <nome ano>]`.
 
 ## Passo 2 — Classificar o tipo de divergência
 - **Tipo A — muda a resposta de prova:** gabarito/lousa/v28 ≠ diretriz atual. Exige caixa lado a lado.
@@ -30,7 +31,7 @@ em silêncio.
 
 ## Passo 3 — Ponderar pelo contexto de uso
 Decida qual resposta vale **para o contexto**, e mostre a outra ao lado:
-1. **Contexto PROVA (padrão desta disciplina):** marque o **gabarito proposto / o que o professor enfatizou**. Exceção: se o enunciado **citar explicitamente** a diretriz ou o ano mais novo (ex.: "segundo a GINA 2026", "ERS/ATS 2022"), siga a diretriz citada. Sempre sinalize qual alternativa representa a diretriz atual.
+1. **Contexto PROVA (padrão desta disciplina):** marque o **gabarito proposto / o que o professor enfatizou**. Se o **[Prof.] (Nível 1)** e o **gabarito proposto** discordarem entre si, prevalece o Nível 1 do professor, mas mostre o gabarito proposto ao lado e sinalize o conflito. Exceção: se o enunciado **citar explicitamente** a diretriz ou o ano mais novo (ex.: "segundo a GINA 2026", "ERS/ATS 2022"), siga a diretriz citada. Sempre sinalize qual alternativa representa a diretriz atual.
 2. **Contexto PRÁTICA/SUS:** vale a **diretriz brasileira vigente** (SBC, PCDT/MS, RENAME); a internacional entra como complemento.
 3. **Hierarquia de fontes quando o enunciado é neutro:** diretriz nacional vigente > diretriz internacional recente > v28/lousa > inferência. Nunca inventar (regra 2).
 4. **Sinais de peso:** "[Prof.] disse que cai" ou "pegadinha" → Nível 1, destaque. Divergência listada em "Divergências que mudam a resposta" → tratar como Tipo A obrigatório.
