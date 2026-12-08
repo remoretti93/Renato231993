@@ -78,48 +78,49 @@ h3{ font-size:12pt; color:var(--marinho); margin:.6rem 0 .25rem; }
   font-size:20pt; color:var(--marinho); line-height:1; }
 .stars{ color:#b8860b; font-size:13pt; letter-spacing:2px; margin-left:auto; }
 .cards{ display:flex; gap:10px; margin:.25rem 0 .6rem; }
-.card{ flex:1; border:1px solid #c7d2e3; border-radius:7px; padding:6px 9px;
-  font-size:10.5pt; background:#f3f6fb; }
+.card{ flex:1; border:0; border-radius:6px; padding:7px 10px;
+  font-size:10.5pt; background:#EEF2F8; }
 .card .ui-h{ font-family:"Liberation Sans",Arial,sans-serif; font-weight:700;
   font-size:9pt; letter-spacing:.06em; color:var(--marinho); text-transform:uppercase; margin-bottom:2px; }
 
-/* ---------- Caixas rotuladas ---------- */
-.box{ border-radius:7px; margin:.5rem 0; overflow:hidden; break-inside:avoid;
-  border:1px solid #d8dee9; font-size:11pt; }
-.box .lbl{ font-family:"Liberation Sans",Arial,sans-serif; font-weight:700;
-  font-size:9pt; letter-spacing:.07em; color:#fff; padding:3px 10px; text-transform:uppercase; }
-.box .bd{ padding:7px 11px; }
+/* ---------- Caixas rotuladas (padrão v28: tom suave + rótulo em versalete + filete lateral) ---------- */
+.box{ border-radius:6px; margin:.55rem 0; padding:8px 12px 8px 13px; break-inside:avoid;
+  border:0; border-left:3px solid transparent; font-size:11pt; }
+.box .lbl{ display:block; font-family:"Liberation Sans",Arial,sans-serif; font-weight:700;
+  font-size:8.5pt; letter-spacing:.11em; text-transform:uppercase; margin:0 0 4px; padding:0; background:none; }
+.box .bd{ padding:0; }
 .box .bd p:last-child,.box .bd ul:last-child{ margin-bottom:0; }
 
-.box-prova .lbl{ background:#8a6d00; } .box-prova{ background:#FFF9E6; border-color:#e6cf7a; }
-.box-alerta .lbl{ background:#b00020; } .box-alerta{ background:#FDECEC; border-color:#f0b7b7; }
-.box-conduta .lbl{ background:#1e7a34; } .box-conduta{ background:#EAF7EC; border-color:#acd9b6; }
-.box-def .lbl{ background:var(--marinho); } .box-def{ background:#EAF0F8; border-color:#b9cbe6; }
-.box-pegadinha .lbl{ background:#9a3412; } .box-pegadinha{ background:#FDF1E7; border-color:#eac4a6; }
-.box-caso .lbl{ background:#334155; } .box-caso{ background:#F1F5F9; border-color:#cbd5e1; }
-.box-autoteste .lbl{ background:#0B2A55; } .box-autoteste{ background:#f3f6fb; border-color:#c7d2e3; }
-.box-mnemonico .lbl{ background:#475569; } .box-mnemonico{ background:#f4f5f7; border-color:#cbd5e1; }
-.box-diverg .lbl{ background:#92400e; } .box-diverg{ background:#FEF3E2; border-color:#e8c99a; }
+.box-prova{ background:#FBF4DA; border-left-color:#c9a93a; } .box-prova .lbl{ color:#7a6000; }
+.box-alerta{ background:#FAEAEA; border-left-color:#b00020; } .box-alerta .lbl{ color:#b00020; }
+.box-conduta{ background:#E9F5EC; border-left-color:#1e7a34; } .box-conduta .lbl{ color:#1b6e2f; }
+.box-def{ background:#EAF0F8; border-left-color:var(--marinho); } .box-def .lbl{ color:var(--marinho); }
+.box-pegadinha{ background:#FBF1E8; border-left-color:#b4571f; } .box-pegadinha .lbl{ color:#9a3412; }
+.box-caso{ background:#F1EEF9; border-left-color:#6b5bac; } .box-caso .lbl{ color:#5b4b8a; }
+.box-autoteste{ background:#EEF2F8; border-left-color:var(--marinho); } .box-autoteste .lbl{ color:var(--marinho); }
+.box-mnemonico{ background:#F2F3F6; border-left-color:#64748b; } .box-mnemonico .lbl{ color:#475569; }
+.box-diverg{ background:#FBF2E1; border-left-color:#b07a28; } .box-diverg .lbl{ color:#92400e; }
 
 /* ---------- Tabelas ---------- */
 table{ width:100%; border-collapse:collapse; margin:.5rem 0; font-size:10.5pt;
   break-inside:avoid; }
 th{ background:var(--marinho); color:#fff; font-family:"Liberation Sans",Arial,sans-serif;
   text-align:left; padding:5px 8px; font-size:10pt; }
-td{ border:1px solid #c7d2e3; padding:4px 8px; vertical-align:top; }
-tr:nth-child(even) td{ background:#f4f7fb; }
+td{ border:0; border-bottom:1px solid #dde4ef; padding:5px 9px; vertical-align:top; }
+td:first-child{ font-weight:700; color:var(--marinho); }
+tr:last-child td{ border-bottom:0; }
 caption{ caption-side:bottom; font-size:9pt; color:#334155; text-align:left;
   padding-top:4px; font-style:italic; }
 
 /* ---------- Fluxogramas (elaboração própria) ---------- */
 .flow{ break-inside:avoid; margin:.5rem 0; }
 .fc{ display:flex; flex-direction:column; align-items:stretch; gap:0; }
-.fc-node{ border:1.3px solid #334155; border-radius:9px; padding:6px 10px;
-  font-size:10pt; font-family:"Liberation Sans",Arial,sans-serif; line-height:1.25; }
+.fc-node{ border:1px solid #b9cbe6; border-radius:8px; padding:6px 10px;
+  font-size:10pt; font-family:"Liberation Sans",Arial,sans-serif; line-height:1.25; background:#EEF3FA; }
 .fc-start{ background:var(--marinho); color:#fff; border-color:var(--marinho); text-align:center; font-weight:700; }
-.fc-q{ background:var(--hl-y); border-color:#d9bf5a; }
-.fc-do{ background:var(--hl-g); border-color:#8fc79b; }
-.fc-alert{ background:var(--hl-r); border-color:#e59a9a; }
+.fc-q{ background:#FBF4DA; border-color:#dcc77e; }
+.fc-do{ background:#E9F5EC; border-color:#a9d3b4; }
+.fc-alert{ background:#FAEAEA; border-color:#e3acac; }
 .fc-arrow{ text-align:center; color:#334155; font-size:11pt; line-height:1; margin:3px 0; }
 .fc-arrow small{ font-family:"Liberation Sans",Arial,sans-serif; font-size:8.5pt; color:#475569; }
 .fc-row{ display:flex; gap:10px; }
