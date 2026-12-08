@@ -1,0 +1,2453 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>MFC 3 — Revisão de prova</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<section class="cover">
+  <div class="diag"></div>
+  <div class="line">RENATO MORETTI · T1 USCS · MFC 3</div>
+</section>
+
+<section class="page-break">
+  <h1 class="sec">Sumário</h1>
+  <table class="sumtab">
+    <tr><td><b>Partes fixas</b></td><td class="pg"></td></tr>
+    <tr><td>Mapa de recorrência</td><td class="pg">3</td></tr>
+    <tr><td>Os 40 fatos que mais caem</td><td class="pg">4</td></tr>
+    <tr><td>1 · Asma ★★★</td><td class="pg">5</td></tr>
+    <tr><td>2 · DPOC ★★★</td><td class="pg">8</td></tr>
+    <tr><td>3 · Cardiopatia isquêmica ★★★</td><td class="pg">11</td></tr>
+    <tr><td>4 · Doença renal crônica ★★</td><td class="pg">13</td></tr>
+    <tr><td>5 · Fibrilação atrial e anticoagulação ★★★</td><td class="pg">15</td></tr>
+    <tr><td>6 · Doença arterial periférica ★★</td><td class="pg">18</td></tr>
+    <tr><td>7 · TVP e insuficiência venosa ★★</td><td class="pg">20</td></tr>
+    <tr><td>8 · Dislipidemias ★★★</td><td class="pg">22</td></tr>
+    <tr><td>9 · Tireoide ★★</td><td class="pg">25</td></tr>
+    <tr><td>10 · Infecções respiratórias ★★★</td><td class="pg">28</td></tr>
+    <tr><td>11 · Infecção do trato urinário ★★</td><td class="pg">30</td></tr>
+    <tr><td>12 · Tuberculose ★★</td><td class="pg">32</td></tr>
+    <tr><td>13 · Sífilis e HIV ★★★</td><td class="pg">35</td></tr>
+    <tr><td>14 · Hepatites virais ★★</td><td class="pg">38</td></tr>
+    <tr><td>15 · Parasitoses intestinais ★★</td><td class="pg">41</td></tr>
+    <tr><td>Divergências diretriz × lousa × v28</td><td class="pg">44</td></tr>
+    <tr><td>Gabarito comentado (51 questões)</td><td class="pg">46</td></tr>
+    <tr><td>Simulado-relâmpago · Glossário de siglas</td><td class="pg">48</td></tr>
+  </table>
+
+  <div class="box box-def">
+    <div class="lbl">Como estudar com esta apostila</div>
+    <div class="bd">
+      <ul>
+        <li><b>D0:</b> ler o capítulo e fazer o autoteste sem olhar.</li>
+        <li><b>D1:</b> refazer só os autotestes e redesenhar de memória o fluxograma principal.</li>
+        <li><b>D3:</b> simulado-relâmpago + revisar os erros.</li>
+        <li><b>D7:</b> "Os 40 fatos" + gabarito comentado.</li>
+        <li><b>Véspera:</b> só "Os 40 fatos", "Divergências" e pegadinhas.</li>
+      </ul>
+      <p><b>Cores do marca-texto:</b>
+        <span class="hl-y">amarelo = dado de prova/critério</span>;
+        <span class="hl-r">vermelho = alerta</span>;
+        <span class="hl-g">verde = valor normal/conduta correta</span>;
+        <span class="hl-b">azul = definição/mecanismo</span>.</p>
+      <p class="small muted">Aviso: o gabarito das provas é <b>proposto</b> (não há gabarito oficial). Diretrizes conferidas em 08/12/2026.</p>
+    </div>
+  </div>
+</section>
+
+<section class="page-break">
+  <h1 class="sec">Mapa de recorrência</h1>
+  <p class="small muted">Tema × grupos de prova (A/B/C). Prioridade = frequência em prova + ênfase do professor.</p>
+  <table>
+    <tr><th>Tema</th><th>Questões</th><th>Casos distintos</th><th>Grupos</th><th>Códigos</th><th>Prioridade</th></tr>
+    <tr><td>Asma</td><td>5</td><td>5</td><td>A B C</td><td>A4, C2, C-D1, B1, B-D3</td><td>★★★</td></tr>
+    <tr><td>Dislipidemias</td><td>5</td><td>4</td><td>A B C</td><td>A-D3, C7, C-D2, B11, B-D1</td><td>★★★</td></tr>
+    <tr><td>Cardiopatia isquêmica</td><td>4</td><td>3</td><td>A B C</td><td>A2, A-D2, C12, B4</td><td>★★★</td></tr>
+    <tr><td>DPOC</td><td>4</td><td>3</td><td>A B C</td><td>A3, A-D1, C3, B7</td><td>★★★</td></tr>
+    <tr><td>FA/anticoagulação</td><td>4</td><td>3</td><td>A B C</td><td>A7, C10, B2, B-D2</td><td>★★★</td></tr>
+    <tr><td>Infecções respiratórias</td><td>4</td><td>3</td><td>A B C</td><td>A14, C13, C14, B3</td><td>★★★</td></tr>
+    <tr><td>Sífilis</td><td>4</td><td>3</td><td>A B C</td><td>A6, C11, C-D3, B14</td><td>★★★</td></tr>
+    <tr><td>DAOP</td><td>3</td><td>2</td><td>A B C</td><td>A11, C5, B8</td><td>★★</td></tr>
+    <tr><td>Hepatite B</td><td>3</td><td>2</td><td>A B C</td><td>A8, C1, B12</td><td>★★</td></tr>
+    <tr><td>ITU</td><td>3</td><td>2</td><td>A B C</td><td>A10, C6, B9</td><td>★★</td></tr>
+    <tr><td>Tireoide</td><td>3</td><td>2</td><td>A B C</td><td>A1, C4, B13</td><td>★★</td></tr>
+    <tr><td>Parasitoses</td><td>2</td><td>2</td><td>A C</td><td>A5, C9</td><td>★★</td></tr>
+    <tr><td>DRC</td><td>2</td><td>1</td><td>A B</td><td>A9, B10</td><td>★★</td></tr>
+    <tr><td>TVP/IVC</td><td>2</td><td>1</td><td>A B</td><td>A12, B5</td><td>★★</td></tr>
+    <tr><td>Tuberculose</td><td>2</td><td>1</td><td>B C</td><td>C8, B6</td><td>★★</td></tr>
+    <tr><td>HIV</td><td>1</td><td>1</td><td>A</td><td>A13</td><td>★★</td></tr>
+  </table>
+  <p class="small muted">O grupo B repete 11 dos 14 casos objetivos de A e C (mesmo caso, outra redação): A1=B13, A2=B4, A3=B7, A7=B2, A9=B10, A10=B9, A11=B8, A12=B5, C7=B11, C8=B6, C14=B3. B12 é variação de A8 (mesmo paciente, ALT normal).</p>
+  <p class="small muted">Tipo de cobrança nas 51 questões: tratamento 25; encaminhamento/onde tratar 8; meta + conduta 5; diagnóstico 3; interpretação 3; classificação 3; gravidade 2; urgência 1; escore 1.</p>
+  <p class="small muted">Temas com mais marcadores "cai na prova/pegadinha" do professor (resumos Plaud): DPOC (33), asma (20), dislipidemias (18), tireoide (15), parasitoses (15), cardiopatia isquêmica (14), DRC (12), infecções respiratórias (11).</p>
+</section>
+
+<section class="page-break">
+  <h1 class="sec">Os 40 fatos que mais caem</h1>
+  <p class="small muted">Leitura da véspera. Código entre colchetes = questão de origem; [Prof.] = ênfase do professor. Ordenados por tema.</p>
+  <ol class="small">
+    <li>Asma: prova broncodilatadora positiva = ↑ VEF₁ ≥ 12% <b>e</b> ≥ 200 mL <span class="muted">[Prof.; GINA 2026]</span>.</li>
+    <li>Asma: espirometria normal não exclui asma <span class="muted">[Prof.]</span>.</li>
+    <li>Asma: nunca SABA isolado; controlador inicial = CI-formoterol em baixa dose <span class="muted">[B1]</span>.</li>
+    <li>Asma não controlada em CI isolado → associar formoterol (MART), após revisar técnica e adesão <span class="muted">[A4]</span>.</li>
+    <li>Asma não controlada em MART baixa → MART dose média + investigar exposição ocupacional <span class="muted">[C2]</span>.</li>
+    <li>Asma: controle por 4 perguntas (sintoma diurno &gt; 2x/sem, despertar, alívio &gt; 2x/sem, limitação): 0 controlada, 1–2 parcial, 3–4 não controlada <span class="muted">[Prof.]</span>.</li>
+    <li>DPOC: VEF₁/CVF &lt; 0,70 pós-BD; GOLD 1 ≥ 80, 2 50–79, 3 30–49, 4 &lt; 30 <span class="muted">[Prof.]</span>.</li>
+    <li>DPOC: 1 exacerbação moderada já classifica como grupo E (GOLD 2026) <span class="muted">[Prof.; A-D1]</span>.</li>
+    <li>DPOC grupo E com eosinófilos &lt; 300 → LABA + LAMA, sem CI <span class="muted">[C3]</span>.</li>
+    <li>Exacerbação de DPOC com escarro purulento → antibiótico (5 dias, GOLD 2026) + broncodilatador + corticoide sistêmico; reavaliar em 48–72 h <span class="muted">[A3/B7]</span>.</li>
+    <li>SCA na UBS: ECG em ≤ 10 min, AAS mastigado, nitrato, O₂ só se SpO₂ &lt; 90%, transferir via SAMU <span class="muted">[A-D2]</span>.</li>
+    <li>Angina estável sintomática apesar de tratamento otimizado → cardiologista para teste funcional <span class="muted">[A2/B4]</span>.</li>
+    <li>Teste ergométrico de alto risco → cineangiocoronariografia <span class="muted">[C12]</span>.</li>
+    <li>DRC: TFG &lt; 60 <b>ou</b> albuminúria ≥ 30 mg/g por &gt; 3 meses; albuminúria isolada já é DRC <span class="muted">[Prof.]</span>.</li>
+    <li>DRC avançada sem urgência → nefrologista + suspender metformina (TFG &lt; 30) + restringir K e P + investigar anemia, vitamina D e PTH <span class="muted">[A9/B10]</span>.</li>
+    <li>FA de duração incerta no idoso → anticoagular (ACOD) + controlar FC; não AAS, não cardioversão imediata <span class="muted">[A7/B2]</span>.</li>
+    <li>HAS-BLED alto não contraindica anticoagulação; serve para corrigir fatores de sangramento <span class="muted">[C10]</span>.</li>
+    <li>FA valvar (estenose mitral moderada/grave, prótese mecânica) = varfarina; ACOD contraindicado <span class="muted">[Prof.]</span>.</li>
+    <li>Varfarina: INR alvo 2–3 <span class="muted">[B-D2]</span>.</li>
+    <li>ITB ≤ 0,90 = DAOP; &gt; 1,40 = artéria não compressível (diabético, DRC) <span class="muted">[Prof.]</span>.</li>
+    <li>Claudicação → cilostazol + AAS + estatina + parar tabagismo + caminhada supervisionada <span class="muted">[A11/C5]</span>.</li>
+    <li>Suspeita de TVP → Doppler prioritário; anticoagular na urgência se demorar; D-dímero só exclui <span class="muted">[A12; Prof.]</span>.</li>
+    <li>Dislipidemia: metas de LDL (SBC 2025): alto &lt; 70, muito alto &lt; 50, extremo &lt; 40 <span class="muted">[C7; Lousa]</span>.</li>
+    <li>Atingir a meta absoluta, não só a % de redução <span class="muted">[Prof.]</span>.</li>
+    <li>Risco extremo fora da meta com estatina máxima + ezetimiba → iPCSK9 <span class="muted">[C7/B11]</span>.</li>
+    <li>Graves: TRAb é o exame mais específico <span class="muted">[A1/B13]</span>.</li>
+    <li>Graves: metimazol 1ª escolha + contracepção; PTU só no 1º trimestre <span class="muted">[C4]</span>.</li>
+    <li>Antitireoidiano: monitorar T4 livre (não TSH) enquanto o TSH estiver suprimido <span class="muted">[C4]</span>.</li>
+    <li>SRAG (dispneia, SpO₂ ≤ 94%, desconforto) → oseltamivir 75 mg 12/12 h 5 dias + internar + notificar <span class="muted">[A14/C13]</span>.</li>
+    <li>PAC com hipotensão e FR ≥ 30 → internar, avaliar UTI, betalactâmico + macrolídeo <span class="muted">[C14/B3]</span>.</li>
+    <li>Cistite não complicada: nitrofurantoína 100 mg 6/6 h por 5 dias ou fosfomicina 3 g dose única <span class="muted">[Prof.]</span>.</li>
+    <li>Pielonefrite obstrutiva = emergência: internar, antibiótico IV, desobstruir <span class="muted">[C6]</span>.</li>
+    <li>Tuberculose: 2RHZE + 4RH (6 meses) <span class="muted">[Prof.]</span>.</li>
+    <li>TB miliar no HIV com baciloscopia negativa → iniciar RIPE empírico, sem esperar cultura <span class="muted">[C8/B6]</span>.</li>
+    <li>Neurossífilis (uveíte, ataxia, Romberg, confusão) → líquor + penicilina cristalina 18–24 milhões UI/dia IV por 14 dias <span class="muted">[A6/B14/C-D3]</span>.</li>
+    <li>Sífilis + HIV → mesmo esquema de penicilina benzatina da população geral <span class="muted">[C11]</span>.</li>
+    <li>HIV com CD4 &lt; 200 → TARV + SMX-TMP; excluir TB ativa e tratar infecção latente <span class="muted">[A13]</span>.</li>
+    <li>Hepatite B: "tudo que tem M é agudo"; HBsAg = vírus presente, anti-HBs = imunidade <span class="muted">[Prof.]</span>.</li>
+    <li>HBeAg-negativo com DNA ≥ 2.000 + ALT alta = hepatite B crônica com replicação → tratar/especialista; inativa exige DNA &lt; 2.000 e ALT normal <span class="muted">[A8/B12]</span>.</li>
+    <li>Strongyloides antes de corticoide → ivermectina 200 µg/kg; hiperinfecção → ivermectina empírica + Baermann-Moraes + vigiar sepse por Gram-negativos <span class="muted">[A5/C9]</span>.</li>
+  </ol>
+</section>
+
+<section class="page-break">
+  <div class="chap-open">
+    <div class="chap-num">1</div>
+    <div class="chap-title">Asma</div>
+    <div class="stars">★★★</div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ui-h">Neste capítulo</div>
+      Diagnóstico e controle; etapas do GINA (Global Initiative for Asthma) e ajuste; crise na UBS e quando encaminhar.</div>
+    <div class="card"><div class="ui-h">Cai assim</div>
+      A4 e C2 (subir etapa no não controlado); B1 (tratamento inicial); C-D1 (etapa pela frequência — dissertativa); B-D3 (asma + DPOC — dissertativa).</div>
+  </div>
+
+  <!-- Fluxograma 1-1 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Sintomas respiratórios variáveis (sibilância, dispneia, tosse, aperto; pior à noite e com gatilhos)</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Espirometria com prova broncodilatadora: ↑ VEF₁ (ou CVF) ≥ 12% <b>e</b> ≥ 200 mL?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-do">Asma confirmada</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-q">Não exclui: repetir na crise / broncoprovocação</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">Iniciar CI-formoterol conforme a frequência:<br>
+        &lt; 3–5 dias/sem → etapas 1–2 (sob demanda) · maioria dos dias ou despertar ≥ 1x/sem → etapa 3 (MART baixa) · diário + despertar + função baixa → etapa 4 (MART média)</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Após ~4 semanas: quantos dos 4 critérios de controle?</div>
+      <div class="fc-row">
+        <div><div class="fc-arrow"><small>0</small></div><div class="fc-node fc-do">Manter; descer após 2–3 meses</div></div>
+        <div><div class="fc-arrow"><small>1–2</small></div><div class="fc-node fc-q">Revisar técnica, adesão, gatilhos</div></div>
+        <div><div class="fc-arrow"><small>3–4</small></div><div class="fc-node fc-do">Revisar e subir etapa</div></div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-alert">Etapa 5 ou suspeita de asma grave → encaminhar. Sinais de gravidade na crise → emergência.</div>
+    </div>
+    <div class="leg">Fluxograma 1-1 — Do sintoma ao ajuste de etapa. Elaboração própria. Fontes: GINA 2025/2026; aula.</div>
+  </div>
+
+  <h2>Nível 1</h2>
+  <div class="box box-prova">
+    <div class="lbl">Alto rendimento em prova</div>
+    <div class="bd">
+      <p><b>Diagnóstico.</b> Sintomas variáveis + limitação variável do fluxo. Espirometria <b>com prova broncodilatadora</b>: positiva se <span class="hl-y">↑ VEF₁ (volume expiratório forçado no 1º segundo) ou CVF (capacidade vital forçada) ≥ 12% <b>e</b> ≥ 200 mL</span> (GINA 2026). Peça por escrito "espirometria com prova broncodilatadora".</p>
+      <p><span class="hl-r">Espirometria normal não exclui asma</span>; próximo passo teórico: broncoprovocação.</p>
+      <p><b>Controle (últimas 4 semanas) — 4 perguntas:</b> sintomas diurnos &gt; 2x/sem? despertar noturno? alívio &gt; 2x/sem? limitação de atividade? <span class="hl-y">0 = controlada; 1–2 = parcial; 3–4 = não controlada.</span></p>
+    </div>
+  </div>
+
+  <div class="box box-conduta">
+    <div class="lbl">Conduta — tratamento (GINA 2026, Trilha 1 preferida)</div>
+    <div class="bd">
+      <p><span class="hl-r">NUNCA SABA (β2-agonista de curta ação) isolado</span>, nem em sintomas raros.</p>
+      <ul>
+        <li>Etapas 1–2: CI (corticoide inalatório)-formoterol em dose baixa sob demanda.</li>
+        <li>Etapa 3: MART (manutenção e alívio com o mesmo inalador CI-formoterol) dose baixa.</li>
+        <li>Etapa 4: MART dose média.</li>
+        <li>Etapa 5: encaminhar (LAMA [antimuscarínico de longa ação], fenotipagem, biológicos; CI-LABA [β2 de longa ação] dose alta por no máximo 3–6 meses).</li>
+        <li>Trilha 2 (alternativa): CI + SABA de alívio (o SABA sempre acompanhado de CI).</li>
+      </ul>
+      <p><b>Etapa inicial pela frequência</b> (GINA 2025/2026, Tab. 3): infrequentes ou &lt; 3–5 dias/sem → CI-formoterol baixa dose sob demanda; maioria dos dias <b>ou</b> despertar ≥ 1x/sem <b>ou</b> função baixa → MART baixa (etapa 3); diários + despertar ≥ 1x/sem + função baixa → MART média (etapa 4); início durante exacerbação → tratar a crise e iniciar MART média.</p>
+      <p><b>Antes de subir etapa:</b> técnica inalatória (falha mais comum), adesão, exposições (ambiental e ocupacional), comorbidades (rinite). Crise "do nada" em aderente → <i>step-up</i>; crise com gatilho claro → controlar o gatilho. Reavaliar ~4 semanas após subir; considerar descer após 2–3 meses de controle.</p>
+      <p><b>Asma + DPOC:</b> <span class="hl-y">CI é obrigatório</span> (nunca LABA/LAMA sem CI); eosinófilos ≥ 300 reforçam o CI.</p>
+    </div>
+  </div>
+
+  <div class="box box-alerta">
+    <div class="lbl">Alerta — crise</div>
+    <div class="bd">
+      <p>Gravidade: fala entrecortada, uso de musculatura acessória, SpO₂ baixa, <span class="hl-r">tórax silencioso (ausência de sibilos NÃO é melhora)</span>, cianose, bradicardia/bradipneia (exaustão), alteração de consciência → emergência. Leve/moderada: SABA em jatos com espaçador repetido + corticoide sistêmico, reavaliar; resolvida: medidas não farmacológicas, plano de manutenção/alívio e retorno.</p>
+    </div>
+  </div>
+
+  <table>
+    <caption>Tabela 1-1 — Faixas de dose diária de budesonida no adulto (GINA 2026, Tab. 6). Elaboração própria.</caption>
+    <tr><th>Faixa</th><th>Dose diária de budesonida</th></tr>
+    <tr><td>Baixa</td><td>200–400 µg</td></tr>
+    <tr><td>Média</td><td>&gt; 400–800 µg</td></tr>
+    <tr><td>Alta</td><td>&gt; 800 µg</td></tr>
+  </table>
+  <p class="small">Budesonida-formoterol 200/6 µg por inalação; <span class="hl-y">máximo 12 inalações/dia no MART</span>. Dica do professor: não decorar todas as faixas — saber qual bombinha, quantos µg por jato e quantos jatos/dia para calcular a dose diária.</p>
+
+  <h2>Nível 2</h2>
+  <ul class="small">
+    <li>Gestante asmática: vigilância a cada 4–6 semanas; asma mal controlada traz mais risco fetal que a medicação.</li>
+    <li>Medidas não farmacológicas: parar tabagismo, controle ambiental (ácaros, poeira, fumaça), atividade física, peso, tratar rinite, vacinas.</li>
+  </ul>
+
+  <!-- Fluxograma 1-2 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Crise de asma na UBS (unidade básica de saúde)</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Sinais de gravidade? (fala entrecortada, tórax silencioso, cianose, SpO₂ baixa, exaustão, confusão)</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-alert">O₂, SABA + ipratrópio, corticoide, transferir via SAMU</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-do">SABA com espaçador repetido + corticoide sistêmico; reavaliar em 1 h</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Melhorou?</div>
+      <div class="fc-row">
+        <div><div class="fc-arrow"><small>SIM</small></div><div class="fc-node fc-do">Alta com plano (CI-formoterol), técnica, retorno em ~1 semana</div></div>
+        <div><div class="fc-arrow"><small>NÃO</small></div><div class="fc-node fc-alert">Transferir</div></div>
+      </div>
+    </div>
+    <div class="leg">Fluxograma 1-2 — Crise de asma na UBS. Elaboração própria. Fontes: aula, v28.</div>
+  </div>
+
+  <div class="box box-diverg">
+    <div class="lbl">Diretriz × prova (C-D1)</div>
+    <div class="bd">
+      <p>Pelo GINA 2025/2026, <b>3x/semana + despertar 1x/semana → etapa 3</b> (o despertar semanal define). Se o professor contar só a frequência diurna, a resposta seria etapa 2. Trazer as duas leituras.</p>
+    </div>
+  </div>
+
+  <div class="box box-caso">
+    <div class="lbl">Caso que caiu (C2)</div>
+    <div class="bd">
+      <p>Homem, 45 anos, já em budesonida 400 µg + formoterol 12 µg 2x/dia há 4 meses, técnica e adesão boas, sintomas quase diários, 2 despertares/semana, exposição a poeira no trabalho.</p>
+      <p><b>Resposta (A):</b> <span class="hl-g">subir para dose média no esquema MART</span>, após confirmar exposição ocupacional e afastar outras causas.</p>
+      <p class="small">B erra: CI isolado em dose alta tira o LABA sem motivo. C erra: não há infecção. D erra: reduzir CI piora o controle.</p>
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <div class="lbl">Pegadinhas do professor</div>
+    <div class="bd"><p>Tórax silencioso; espirometria normal não exclui; pedir sempre "com prova broncodilatadora"; escalonar semanalmente a cada queixa é erro grave; não existe mais SABA isolado.</p></div>
+  </div>
+
+  <div class="box box-mnemonico">
+    <div class="lbl">Mnemônico</div>
+    <div class="bd"><p>"Dia–Noite–Alívio–Atividade" (as 4 perguntas do controle).</p></div>
+  </div>
+
+  <div class="box box-autoteste">
+    <div class="lbl">Autoteste</div>
+    <div class="bd">
+      <ol class="small">
+        <li>Critério de prova broncodilatadora positiva?</li>
+        <li>3 de 4 critérios de controle presentes — conduta?</li>
+        <li>Sintomas na maioria dos dias com despertar semanal: etapa inicial?</li>
+        <li>Por que não SABA isolado?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="answers">
+    <b>Respostas do autoteste:</b> (1) ↑ VEF₁ ≥ 12% e ≥ 200 mL. (2) Não controlada: revisar técnica/adesão/gatilhos e subir etapa. (3) Etapa 3, MART em dose baixa. (4) Aumenta o risco de crise grave e morte; todo alívio deve conter CI.
+  </div>
+</section>
+
+<section class="page-break">
+  <div class="chap-open">
+    <div class="chap-num">2</div>
+    <div class="chap-title">DPOC</div>
+    <div class="stars">★★★</div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ui-h">Neste capítulo</div>
+      Diagnóstico espirométrico, graus GOLD e grupos A/B/E; tratamento de manutenção no SUS; exacerbação: antibiótico, gravidade e onde tratar.</div>
+    <div class="card"><div class="ui-h">Cai assim</div>
+      A-D1 (classificar grau + grupo + tratamento — dissertativa); C3 (tratamento do grupo E); A3/B7 (exacerbação).</div>
+  </div>
+
+  <!-- Fluxograma 2-1 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Tabagista ou exposição + dispneia/tosse crônica</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">VEF₁/CVF &lt; 0,70 pós-broncodilatador?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-q">Não é DPOC — pensar em outra causa</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-do">DPOC confirmada</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">Grau pelo VEF₁ % previsto:<br>GOLD 1 ≥ 80 · GOLD 2 50–79 · GOLD 3 30–49 · GOLD 4 &lt; 30</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">≥ 1 exacerbação moderada <b>ou</b> ≥ 1 internação no último ano?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-do">Grupo E → LABA + LAMA; eosinófilos ≥ 300/µL → + CI (tripla)</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-q">mMRC ≥ 2 ou CAT ≥ 10?</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-row">
+        <div><div class="fc-arrow"><small>SIM</small></div><div class="fc-node fc-do">Grupo B → LABA + LAMA</div></div>
+        <div><div class="fc-arrow"><small>NÃO</small></div><div class="fc-node fc-do">Grupo A → LAMA</div></div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">Para todos: parar de fumar, vacinas, reabilitação, técnica inalatória</div>
+    </div>
+    <div class="leg">Fluxograma 2-1 — Do diagnóstico ao tratamento. Elaboração própria. Fontes: GOLD 2026/2027; aula.</div>
+  </div>
+
+  <h2>Nível 1</h2>
+  <div class="box box-prova">
+    <div class="lbl">Alto rendimento em prova</div>
+    <div class="bd">
+      <p><b>Diagnóstico.</b> <span class="hl-y">VEF₁/CVF (volume expiratório forçado no 1º segundo / capacidade vital forçada) &lt; 0,70 pós-broncodilatador</span>. Sem espirometria: clínica + exame + teste terapêutico, confirmando assim que possível.</p>
+      <p><b>Grau</b> (gravidade da obstrução, prognóstico) pelo VEF₁ % previsto: <span class="hl-y">GOLD 1 ≥ 80; GOLD 2 50–79; GOLD 3 30–49; GOLD 4 &lt; 30.</span></p>
+      <p><b>Grupo</b> (guia o tratamento inicial): <span class="hl-y">A</span> = poucos sintomas (mMRC 0–1 e CAT &lt; 10), sem exacerbação → LAMA (antimuscarínico de longa ação); <span class="hl-y">B</span> = mMRC ≥ 2 ou CAT ≥ 10, sem exacerbação relevante → LABA (β2 de longa ação) + LAMA; <span class="hl-y">E</span> = ≥ 1 exacerbação moderada OU ≥ 1 com internação no último ano → LABA + LAMA, acrescentar CI (corticoide inalatório — tripla) se <span class="hl-y">eosinófilos ≥ 300/µL</span>.</p>
+      <p>"O que muda no diagnóstico é o VEF₁; o que muda no tratamento é o perfil de sintomas e exacerbações."</p>
+    </div>
+  </div>
+
+  <div class="box box-conduta">
+    <div class="lbl">Conduta — manutenção e exacerbação</div>
+    <div class="bd">
+      <p><b>Para todos:</b> parar de fumar, atividade física/reabilitação, vacinas (influenza, pneumococo, COVID-19, VSR conforme idade), técnica inalatória.</p>
+      <p><b>Exacerbação — antibiótico:</b> indicado pela <span class="hl-y">tríade de Anthonisen (piora da dispneia + aumento do volume do escarro + escarro purulento)</span> ou ventilação mecânica. Antibiótico por 5 dias (GOLD 2026): amoxicilina-clavulanato 875/125 mg 12/12 h, azitromicina ou levofloxacino; a prova (A3/B7) aceitou amoxicilina 500 mg 8/8 h por 5–7 dias.</p>
+      <ul>
+        <li>Broncodilatador de curta ação repetido (SABA ± SAMA) — "quem dá resposta rápida é o SABA".</li>
+        <li>Corticoide sistêmico por até 5 dias (prednisona 40 mg/dia).</li>
+        <li>Reavaliar em 48–72 h.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box box-alerta">
+    <div class="lbl">Alerta — gravidade e onde tratar</div>
+    <div class="bd">
+      <p><span class="hl-r">Alvo de SpO₂ 88–92%</span>; no DPOC a saturação basal pode ser 88% — comparar sempre com o basal do paciente.</p>
+      <p>Sem gasometria na APS, quadro moderado com sinais de alerta → encaminhar. Gravidade pelos critérios de Roma (Celli 2021): <span class="hl-r">moderada = ≥ 3 de 5 (EVA dispneia ≥ 5, FR ≥ 24, FC ≥ 95, SpO₂ &lt; 92% e/ou queda &gt; 3%, PCR ≥ 10)</span>; grave = hipercapnia com acidose (PaCO₂ &gt; 45 e pH &lt; 7,35). Confusão e instabilidade hemodinâmica são sinais de alerta (internar), não critérios de Roma.</p>
+    </div>
+  </div>
+
+  <table>
+    <caption>Tabela 2-1 — Graus GOLD pelo VEF₁ % do previsto (pós-broncodilatador). Elaboração própria. Fonte: GOLD 2026.</caption>
+    <tr><th>Grau</th><th>VEF₁ % previsto</th></tr>
+    <tr><td>GOLD 1</td><td>≥ 80</td></tr>
+    <tr><td>GOLD 2</td><td>50–79</td></tr>
+    <tr><td>GOLD 3</td><td>30–49</td></tr>
+    <tr><td>GOLD 4</td><td>&lt; 30</td></tr>
+  </table>
+
+  <h2>Nível 2</h2>
+  <ul class="small">
+    <li>Azitromicina contínua (250 mg/dia ou 500 mg 3x/semana por 1 ano) em exacerbador frequente, de preferência ex-fumante; ECG (QTc) e audiometria antes.</li>
+    <li>Fluoroquinolonas: risco de tendinopatia/ruptura de tendão meses depois.</li>
+    <li>mMRC 0–4 e CAT 0–40 (8 itens) — o CAT não guia sozinho o tratamento, mas cai em prova.</li>
+    <li>Doença ocupacional confirmada → notificar a vigilância.</li>
+    <li>O SUS fornece LABA + LAMA como componente especializado.</li>
+  </ul>
+
+  <!-- Fluxograma 2-2 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Piora aguda (dispneia, escarro)</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Sinais de gravidade? (confusão, instabilidade, SpO₂ muito abaixo do basal, esforço, sem resposta ao BD)</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-alert">O₂ alvo 88–92%, BD, corticoide, transferir</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-q">Dispneia + volume + purulência (ou 2 com purulência)?</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-row">
+        <div><div class="fc-arrow"><small>SIM</small></div><div class="fc-node fc-do">Antibiótico 5 dias</div></div>
+        <div><div class="fc-arrow"><small>NÃO</small></div><div class="fc-node fc-do">Sem antibiótico</div></div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">SABA ± SAMA + corticoide sistêmico até 5 dias; reavaliar em 48–72 h</div>
+    </div>
+    <div class="leg">Fluxograma 2-2 — Exacerbação na UBS. Elaboração própria. Fontes: GOLD 2026; Celli 2021; aula.</div>
+  </div>
+
+  <div class="box box-diverg">
+    <div class="lbl">Diretriz × prova (A-D1)</div>
+    <div class="bd">
+      <p>(a) Duração do antibiótico — <b>5 dias</b> (GOLD 2026) × "5–7 dias" da prova. (b) Amoxicilina pura — aceita na prova; a v28/GOLD citam amoxicilina-clavulanato. (c) Grupo A — <b>LAMA</b> (GOLD 2027) × "LAMA ou LABA" (lousa). Trazer as duas leituras.</p>
+    </div>
+  </div>
+
+  <div class="box box-caso">
+    <div class="lbl">Caso que caiu (A3/B7)</div>
+    <div class="bd">
+      <p>72 anos, DPOC, piora da dispneia + mais escarro + escarro purulento, SpO₂ 91%, estável, lúcido, Rx sem consolidação.</p>
+      <p><b>Resposta:</b> <span class="hl-g">amoxicilina 5–7 dias + intensificar broncodilatador + corticoide, reavaliar em 48–72 h</span>.</p>
+      <p class="small">Azitromicina erra (não é 1ª escolha); "sem antibiótico" erra (tríade presente); internar erra (estável; SpO₂ 91% isolada não define grave em DPOC).</p>
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <div class="lbl">Pegadinhas do professor</div>
+    <div class="bd"><p>Saturação "maleável" no DPOC (88–92%); 1 exacerbação moderada já é grupo E; CI só com eosinófilos ≥ 300; corticoide não dá resposta imediata.</p></div>
+  </div>
+
+  <div class="box box-mnemonico">
+    <div class="lbl">Mnemônico</div>
+    <div class="bd"><p>"80–50–30" (cortes do VEF₁ nos graus GOLD).</p></div>
+  </div>
+
+  <div class="box box-autoteste">
+    <div class="lbl">Autoteste</div>
+    <div class="bd">
+      <ol class="small">
+        <li>VEF₁/CVF 0,62, VEF₁ 64%, 1 exacerbação moderada, CAT 14 → grau e grupo?</li>
+        <li>Tratamento desse paciente no SUS?</li>
+        <li>Critérios para antibiótico na exacerbação?</li>
+        <li>Alvo de SpO₂?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="answers">
+    <b>Respostas do autoteste:</b> (1) GOLD 2, grupo E. (2) LABA + LAMA (CI só se eosinófilos ≥ 300). (3) ↑ dispneia, ↑ volume do escarro e purulência. (4) 88–92%.
+  </div>
+</section>
+
+<section class="page-break">
+  <div class="chap-open">
+    <div class="chap-num">3</div>
+    <div class="chap-title">Cardiopatia isquêmica: SCA e angina estável</div>
+    <div class="stars">★★★</div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ui-h">Neste capítulo</div>
+      Sinais de alerta de SCA; conduta imediata na UBS; angina estável — quando encaminhar e para quê.</div>
+    <div class="card"><div class="ui-h">Cai assim</div>
+      A-D2 (sinais de alerta + conduta na APS — dissertativa); A2/B4 (angina refratária); C12 (teste ergométrico de alto risco).</div>
+  </div>
+
+  <!-- Fluxograma 3-1 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Dor torácica</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Dor em repouso ≥ 20 min, crescente, com sudorese/náusea, instabilidade?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-alert">Suspeita de SCA → ECG ≤ 10 min + AAS mastigado + nitrato SL + O₂ se SpO₂ &lt; 90% + monitorizar + SAMU</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-q">Dor aos esforços, alívio com repouso, estável?</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">Estimar probabilidade pré-teste; tratamento otimizado (AAS, betabloqueador, estatina, nitrato)</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Persiste limitante?</div>
+      <div class="fc-arrow"><small>SIM</small><br>▼</div>
+      <div class="fc-node fc-do">Cardiologista (teste funcional)</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Teste de alto risco?</div>
+      <div class="fc-arrow"><small>SIM</small><br>▼</div>
+      <div class="fc-node fc-do">Cineangiocoronariografia</div>
+    </div>
+    <div class="leg">Fluxograma 3-1 — Dor torácica na UBS. Elaboração própria. Fontes: SBC 2025; ESC 2023; aula.</div>
+  </div>
+
+  <h2>Nível 1</h2>
+  <div class="box box-prova">
+    <div class="lbl">Alto rendimento em prova</div>
+    <div class="bd">
+      <p><b>Sinais de alerta de SCA</b> (síndrome coronariana aguda — para listar na dissertativa): <span class="hl-y">dor em repouso ≥ 20 min; dor em aperto retroesternal com irradiação (braço esquerdo, mandíbula); sudorese fria; náuseas/vômitos; palidez; dispneia; síncope; angina de início recente ou em crescendo (mudança do padrão); melhora incompleta com repouso/nitrato; instabilidade hemodinâmica; fatores de risco (HAS, DM, tabagismo).</span></p>
+      <p><span class="hl-r">ECG normal não exclui doença coronariana.</span></p>
+      <p><b>Angina estável.</b> <span class="hl-y">Estimar a probabilidade pré-teste (idade, sexo, tipo de dor) antes de pedir exame</span>; não começar automaticamente por teste ergométrico. <span class="hl-r">Troponina NÃO é exame de rotina na angina estável.</span> Angina que persiste (ex.: CCS II) apesar de tratamento otimizado de 1ª linha (AAS, betabloqueador, estatina, nitrato) → encaminhar ao cardiologista para teste funcional/estratificação. Exame não invasivo de alto risco → cineangiocoronariografia.</p>
+      <p><b>Critérios de alto risco:</b> SBC 2025 usa escore de Duke &lt; −10 no teste ergométrico; a v28 cita também SPECT com isquemia ≥ 10%, eco com ≥ 3 segmentos alterados e FE ≤ 35%. A prova (C12) descreveu <span class="hl-y">infra de ST 2 mm + queda da PAS + 4 METs</span> (critérios clássicos de alto risco).</p>
+    </div>
+  </div>
+
+  <div class="box box-conduta">
+    <div class="lbl">Conduta imediata na UBS — SCA suspeita</div>
+    <div class="bd">
+      <ul>
+        <li><span class="hl-y">ECG em até 10 minutos</span> (o médico da APS deve saber fazer e interpretar).</li>
+        <li><span class="hl-g">AAS 150–300 mg mastigado</span> (lousa: 300 mg).</li>
+        <li>Nitrato sublingual se PAS adequada e sem contraindicação (ex.: uso de tadalafila/sildenafila).</li>
+        <li><span class="hl-y">O₂ SOMENTE se SpO₂ &lt; 90%</span> ("não é para todos").</li>
+        <li>Monitorização, acesso venoso, analgesia.</li>
+        <li>Acionar SAMU/transferir para serviço com hemodinâmica.</li>
+      </ul>
+      <p>Clopidogrel na APS: não é rotina pelas diretrizes (pendente protocolo brasileiro atual); a lousa o cita entre as medidas hospitalares.</p>
+    </div>
+  </div>
+
+  <h2>Nível 2</h2>
+  <ul class="small">
+    <li>Tratamento da angina estável: betabloqueador 1ª linha para sintomas; nitrato; BCC (bloqueador dos canais de cálcio); estatina de alta intensidade; AAS; PREVENT (ver cap. 8).</li>
+    <li>Estatina: pedir função renal antes de escolher.</li>
+  </ul>
+
+  <div class="box box-caso">
+    <div class="lbl">Caso que caiu (A2/B4)</div>
+    <div class="bd">
+      <p>58 anos, angina CCS II apesar de AAS, metoprolol, atorvastatina e nitrato com boa adesão; ECG sem alteração aguda.</p>
+      <p><b>Resposta (B):</b> <span class="hl-g">cardiologista para teste funcional</span>.</p>
+      <p class="small">A erra (eco não estratifica isquemia; FE &lt; 35% não é o ponto); C erra (tirar betabloqueador não otimiza); D erra (dupla antiagregação não é para angina estável).</p>
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <div class="lbl">Pegadinhas do professor</div>
+    <div class="bd"><p>O₂ não é para todos (só SpO₂ &lt; 90%); ECG normal não exclui; não pedir teste ergométrico a todos; troponina não é rotina na angina estável.</p></div>
+  </div>
+
+  <div class="box box-mnemonico">
+    <div class="lbl">Mnemônico</div>
+    <div class="bd"><p>"MONA" (Morfina se dor refratária, Oxigênio se SpO₂ &lt; 90%, Nitrato, AAS) — com a ressalva do oxigênio.</p></div>
+  </div>
+
+  <div class="box box-autoteste">
+    <div class="lbl">Autoteste</div>
+    <div class="bd">
+      <ol class="small">
+        <li>Quando dar O₂ na SCA?</li>
+        <li>Angina CCS II em tratamento otimizado: conduta na APS?</li>
+        <li>Teste ergométrico com infra de 2 mm e queda da PAS?</li>
+        <li>Cite 5 sinais de alerta de SCA.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="answers">
+    <b>Respostas do autoteste:</b> (1) SpO₂ &lt; 90%. (2) Encaminhar para teste funcional (cardiologista). (3) Alto risco → cateterismo (cineangiocoronariografia). (4) Ex.: dor em repouso ≥ 20 min; irradiação para braço esquerdo/mandíbula; sudorese fria; náuseas/vômitos; instabilidade hemodinâmica.
+  </div>
+</section>
+
+<section class="page-break">
+  <div class="chap-open">
+    <div class="chap-num">4</div>
+    <div class="chap-title">Doença renal crônica</div>
+    <div class="stars">★★</div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ui-h">Neste capítulo</div>
+      Definição e mapa KDIGO; encaminhamento e urgência; ajustes de medicação.</div>
+    <div class="card"><div class="ui-h">Cai assim</div>
+      A9/B10 (DRC avançada — onde tratar e o que fazer).</div>
+  </div>
+
+  <!-- Fluxograma 4-1 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">HAS, DM, DCV, obesidade, história familiar → creatinina (TFG CKD-EPI 2021) + RAC (relação albumina/creatinina)</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">TFG &lt; 60 ou RAC ≥ 30 persistente por ≥ 3 meses?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node">Rastrear periodicamente</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-do">DRC → classificar G × A</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>Urgência</small></div>
+          <div class="fc-node fc-alert">K grave com ECG alterado, acidose grave, congestão refratária, encefalopatia → emergência</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>Nefrologista</small></div>
+          <div class="fc-node fc-q">TFG &lt; 30, RAC &gt; 700 ou ≥ 300 + hematúria, queda rápida, HAS resistente, K persistente</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>APS</small></div>
+          <div class="fc-node fc-do">G1–G3b sem critérios → PA &lt; 130/80, IECA/BRA se albuminúria, iSGLT2, estatina, ajustar doses, evitar AINE, vacinas</div>
+        </div>
+      </div>
+    </div>
+    <div class="leg">Fluxograma 4-1 — DRC na APS. Elaboração própria. Fontes: KDIGO 2024; Diretriz Brasileira de Hipertensão 2025.</div>
+  </div>
+
+  <h2>Nível 1</h2>
+  <div class="box box-prova">
+    <div class="lbl">Alto rendimento em prova</div>
+    <div class="bd">
+      <p><b>Definição.</b> <span class="hl-y">TFG &lt; 60 mL/min/1,73 m² OU marcador de lesão (albuminúria ≥ 30 mg/g, sedimento, imagem) por &gt; 3 meses</span>; confirmar em 3 meses. <span class="hl-y">Albuminúria isolada já define DRC</span> ("a partir de A2 é doença renal"; KDIGO 2024).</p>
+      <p><b>Estágios (TFG).</b> G1 ≥ 90; G2 60–89; G3a 45–59; G3b 30–44; G4 15–29; G5 &lt; 15. <b>Albuminúria:</b> A1 &lt; 30; A2 30–300; A3 &gt; 300 mg/g. A tabela KDIGO G × A deve ser sabida: <span class="hl-g">verde baixo risco</span>; amarelo moderado; laranja alto; <span class="hl-r">vermelho muito alto → nefrologista</span>.</p>
+      <p><span class="hl-y">DRC isoladamente já é condição de alto risco cardiovascular</span> → tratar agressivamente.</p>
+    </div>
+  </div>
+
+  <div class="box box-conduta">
+    <div class="lbl">Conduta — encaminhamento e DRC avançada</div>
+    <div class="bd">
+      <p><b>Encaminhar ao nefrologista (KDIGO 2024):</b> TFG &lt; 30; RAC &gt; 700 mg/g persistente ou ≥ 300 com hematúria; queda rápida da TFG; queda &gt; 30% após IECA/BRA; HAS resistente (≥ 4 fármacos); hipercalemia persistente; risco de falência renal em 5 anos &gt; 3–5%. <span class="muted">(A lousa só traz TFG &lt; 30 e HAS resistente.)</span></p>
+      <p><b>DRC avançada sem urgência</b> (caso A9/B10) → <span class="hl-g">nefrologista + suspender metformina (contraindicada com TFG &lt; 30) + restringir potássio e fósforo (quelante de fósforo) + investigar anemia, vitamina D e PTH</span>.</p>
+    </div>
+  </div>
+
+  <div class="box box-alerta">
+    <div class="lbl">Alerta — diálise de urgência</div>
+    <div class="bd">
+      <p>Urgência/emergência: <span class="hl-r">hipercalemia grave com alteração no ECG, acidose grave refratária, congestão refratária, encefalopatia/pericardite urêmica, anúria</span>.</p>
+    </div>
+  </div>
+
+  <table>
+    <caption>Tabela 4-1 — Estágios de TFG (KDIGO 2024). Elaboração própria.</caption>
+    <tr><th>Estágio</th><th>TFG (mL/min/1,73 m²)</th></tr>
+    <tr><td>G1</td><td>≥ 90</td></tr>
+    <tr><td>G2</td><td>60–89</td></tr>
+    <tr><td>G3a</td><td>45–59</td></tr>
+    <tr><td>G3b</td><td>30–44</td></tr>
+    <tr><td>G4</td><td>15–29</td></tr>
+    <tr><td>G5</td><td>&lt; 15</td></tr>
+  </table>
+  <p class="small">Albuminúria (RAC): A1 &lt; 30; A2 30–300; A3 &gt; 300 mg/g. O cruzamento G × A dá o risco (verde → vermelho); vermelho = muito alto → nefrologista.</p>
+
+  <h2>Nível 2</h2>
+  <ul class="small">
+    <li>Hipercalemia: 1ª alteração do ECG = onda T apiculada; gluconato de cálcio estabiliza a membrana e NÃO baixa o K (depois: insulina + glicose, beta-agonista, etc.).</li>
+    <li>Metformina: reduzir (até 1.000 mg/dia) com TFG 30–44; suspender &lt; 30 (ADA/KDIGO 2022).</li>
+    <li>IECA/BRA na albuminúria (A3; e A2 no diabetes); iSGLT2 com TFG ≥ 20 (KDIGO 2024).</li>
+    <li>Ao suspender um fármaco, registrar o motivo ("não reintroduzir").</li>
+  </ul>
+
+  <div class="box box-caso">
+    <div class="lbl">Caso que caiu (A9/B10)</div>
+    <div class="bd">
+      <p>68 anos, HAS e DM, creatinina 2,8, K 5,7, P 5,5, Hb 9,4, RAC 480, pH 7,32, HCO₃ 18, sem edema nem sintomas graves.</p>
+      <p><b>Resposta (C):</b> <span class="hl-g">nefrologista + suspender metformina + restrição de K e P (quelante) + investigar anemia, vitamina D, PTH</span>.</p>
+      <p class="small">A erra: aumentar losartana com K 5,7. B erra: não há critério de diálise de urgência. D erra: eritropoetina e furosemida sem investigação/indicação na APS.</p>
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <div class="lbl">Pegadinhas do professor</div>
+    <div class="bd"><p>Albuminúria isolada já é DRC; gluconato de cálcio não baixa K; T apiculada é a 1ª alteração; DRC = alto risco cardiovascular.</p></div>
+  </div>
+
+  <div class="box box-autoteste">
+    <div class="lbl">Autoteste</div>
+    <div class="bd">
+      <ol class="small">
+        <li>TFG 50 com RAC 10 há 4 meses: é DRC?</li>
+        <li>Quando encaminhar ao nefrologista?</li>
+        <li>Metformina com TFG 25: conduta?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="answers">
+    <b>Respostas do autoteste:</b> (1) Sim, G3a A1. (2) TFG &lt; 30, RAC &gt; 700 (ou ≥ 300 + hematúria), queda rápida, HAS resistente, K persistente. (3) Suspender.
+  </div>
+</section>
+
+<section class="page-break">
+  <div class="chap-open">
+    <div class="chap-num">5</div>
+    <div class="chap-title">Fibrilação atrial e anticoagulação</div>
+    <div class="stars">★★★</div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ui-h">Neste capítulo</div>
+      FA na UBS — anticoagular e controlar a frequência; escores; ACOD × varfarina; INR fora da faixa.</div>
+    <div class="card"><div class="ui-h">Cai assim</div>
+      A7/B2 (FA de início incerto); C10 (escores); B-D2 (INR baixo + DAOP — dissertativa).</div>
+  </div>
+
+  <!-- Fluxograma 5-1 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Pulso irregular / ECG sem onda P</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Instável? (hipotensão, dor, dispneia, síncope, FC &gt; 150)</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-alert">Emergência</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node">Estável → seguir</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Valvar? (estenose mitral moderada/grave, prótese mecânica)</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-do">Varfarina INR 2–3 (2,5–3,5 prótese mitral)</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node">Não valvar → escore</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">CHA₂DS₂-VA ≥ 2 (VASc ≥ 2 H / ≥ 3 M)?</div>
+      <div class="fc-row">
+        <div><div class="fc-arrow"><small>≥ 2</small></div><div class="fc-node fc-do">ACOD</div></div>
+        <div><div class="fc-arrow"><small>= 1</small></div><div class="fc-node fc-q">Considerar</div></div>
+        <div><div class="fc-arrow"><small>0</small></div><div class="fc-node">Não anticoagular</div></div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">HAS-BLED: corrigir fatores (não contraindica) + controle de FC (betabloqueador) + avaliar ritmo (jovem, sintomático) + ECO, TSH, função renal</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-alert">Cardioversão só com ≥ 3 semanas de anticoagulação ou ETE (FA &gt; 24 h/incerta) e ≥ 4 semanas depois</div>
+    </div>
+    <div class="leg">Fluxograma 5-1 — FA na UBS. Elaboração própria. Fontes: SBC FA 2025; ESC 2024; aula.</div>
+  </div>
+
+  <h2>Nível 1</h2>
+  <div class="box box-prova">
+    <div class="lbl">Alto rendimento em prova</div>
+    <div class="bd">
+      <p><b>FA de duração incerta, estável, no idoso</b> → <span class="hl-g">anticoagular + controlar a frequência</span>; <span class="hl-r">NÃO AAS (não previne AVC na FA)</span>; <span class="hl-r">NÃO cardioversão imediata</span> (duração incerta exige anticoagulação ≥ 3 semanas ou ETE antes).</p>
+      <p><b>Escore de AVC.</b> Diretriz Brasileira de FA 2025 (SBC) e ESC 2024: <span class="hl-y">CHA₂DS₂-VA (sem ponto por sexo): 0 = não anticoagular; 1 = considerar; ≥ 2 = anticoagular</span>. Prova e lousa usam CHA₂DS₂-VASc (C10 = 5 pontos); cortes do VASc (AHA): ≥ 2 no homem, ≥ 3 na mulher.</p>
+      <p><b>Itens:</b> C insuficiência cardíaca 1, H hipertensão 1, A₂ idade ≥ 75 = 2, D diabetes 1, S₂ AVC/AIT/embolia = 2, V doença vascular 1, A idade 65–74 = 1 (Sc sexo feminino 1, só no VASc).</p>
+      <p><b>HAS-BLED</b> (H hipertensão não controlada, A função renal/hepática alterada, S AVC, B sangramento, L INR lábil, E idoso &gt; 65, D drogas/álcool): <span class="hl-y">≥ 3 = alto risco de sangramento, mas NÃO contraindica anticoagulação</span>; serve para corrigir fatores modificáveis.</p>
+    </div>
+  </div>
+
+  <div class="box box-conduta">
+    <div class="lbl">Conduta — anticoagulação</div>
+    <div class="bd">
+      <p><span class="hl-y">ACOD preferível à varfarina, exceto FA "valvar"</span> (estenose mitral moderada/grave ou prótese mecânica) → <span class="hl-r">varfarina obrigatória</span> (SBC 2025).</p>
+      <p><b>Varfarina:</b> INR alvo 2–3 (2,5–3,5 na prótese mitral mecânica); boa qualidade = TTR &gt; 70%; <span class="hl-y">TTR &lt; 70% → trocar para ACOD</span>.</p>
+      <p><b>INR baixo por esquecimento (B-D2):</b> a 1ª causa a investigar é a adesão → <span class="hl-g">reforçar adesão (estratégias para os fins de semana), não aumentar a dose por reflexo, repetir INR</span>; considerar trocar para ACOD.</p>
+      <p><b>FA + DAOP estável já anticoagulada:</b> anticoagulante isolado, sem antiplaquetário de rotina após 12 meses (ESC 2024 III-B).</p>
+    </div>
+  </div>
+
+  <div class="box box-alerta">
+    <div class="lbl">Alerta — FA instável</div>
+    <div class="bd">
+      <p><span class="hl-r">FC &gt; 150 ou &lt; 50, dor torácica, dispneia, síncope, hipotensão, congestão, rebaixamento → emergência</span>.</p>
+    </div>
+  </div>
+
+  <table>
+    <caption>Tabela 5-1 — Doses de ACOD na FA (SBC 2025 = ESC 2024). Elaboração própria.</caption>
+    <tr><th>ACOD</th><th>Dose (ajuste)</th></tr>
+    <tr><td>Dabigatrana</td><td>150 mg 12/12 h (110 mg se ≥ 80 anos ou com verapamil)</td></tr>
+    <tr><td>Rivaroxabana</td><td>20 mg/dia (15 mg se ClCr 15–49)</td></tr>
+    <tr><td>Apixabana</td><td>5 mg 12/12 h (2,5 mg se 2 de 3: ≥ 80 anos, ≤ 60 kg, creatinina ≥ 1,5)</td></tr>
+  </table>
+
+  <h2>Nível 2</h2>
+  <ul class="small">
+    <li>Cardioversão: SBC 2025 e ESC 2024 baixaram o corte para 24 h: com FA &gt; 24 h ou duração incerta, anticoagular ≥ 3 semanas antes OU ETE; anticoagular ≥ 4 semanas depois em todos, mesmo com ETE negativo ("átrio atordoado"). (A v28 usa 48 h.)</li>
+    <li>Ritmo × frequência: frequência com betabloqueador (metoprolol) ou diltiazem/verapamil (FE &gt; 40%), meta FC &lt; 110; a SBC 2025 prioriza controle de ritmo em &lt; 65 anos, sintomáticos, IC/taquicardiomiopatia, difícil controle da frequência (lousa: ritmo em jovem, sintomático, FA &lt; 1 ano).</li>
+    <li>INR elevado: 4,5–10 sem sangramento → suspender 1–2 doses, vitamina K não é rotina; &gt; 10 sem sangramento → vitamina K oral 2,5–5 mg; sangramento grave → vitamina K 5–10 mg IV + complexo protrombínico de 4 fatores.</li>
+  </ul>
+
+  <!-- Fluxograma 5-2 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Paciente em varfarina</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">INR &lt; 2?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-do">Investigar adesão, interações, dieta → reforçar adesão, repetir INR; TTR &lt; 70% → ACOD</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO (INR elevado)</small><br>▼</div>
+          <div class="fc-node fc-q">Estratificar pelo valor</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-row">
+        <div><div class="fc-arrow"><small>3–4,5 s/ sangr.</small></div><div class="fc-node fc-do">Reduzir/omitir dose</div></div>
+        <div><div class="fc-arrow"><small>4,5–10 s/ sangr.</small></div><div class="fc-node fc-do">Suspender 1–2 doses</div></div>
+        <div><div class="fc-arrow"><small>&gt; 10 s/ sangr.</small></div><div class="fc-node fc-q">Vitamina K oral 2,5–5 mg</div></div>
+        <div><div class="fc-arrow"><small>Sangramento grave</small></div><div class="fc-node fc-alert">Vitamina K 5–10 mg IV + complexo protrombínico, emergência</div></div>
+      </div>
+    </div>
+    <div class="leg">Fluxograma 5-2 — INR fora da faixa. Elaboração própria. Fontes: v28; CHEST 2012; ACC 2020.</div>
+  </div>
+
+  <div class="box box-caso">
+    <div class="lbl">Caso que caiu (C10)</div>
+    <div class="bd">
+      <p>72 anos, HAS controlada, DM, AVC isquêmico antigo, FA há 2 anos. CHA₂DS₂-VASc = 5 (HAS 1 + DM 1 + idade 65–74 1 + AVC 2); HAS-BLED = 2 (AVC 1 + idade 1).</p>
+      <p><b>Resposta (C):</b> <span class="hl-g">alto risco tromboembólico, sangramento não elevado → anticoagulação oral contínua</span>.</p>
+      <p class="small">A erra: AAS não previne AVC na FA; 5 não é intermediário. B erra: HAS-BLED 2 não é alto e não contraindica. D erra: AVC prévio é indicação, não contraindicação.</p>
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <div class="lbl">Pegadinhas do professor</div>
+    <div class="bd"><p>AAS não é anticoagulação; HAS-BLED não contraindica; 4 semanas pós-cardioversão mesmo com ETE negativo; valvar = varfarina.</p></div>
+  </div>
+
+  <div class="box box-autoteste">
+    <div class="lbl">Autoteste</div>
+    <div class="bd">
+      <ol class="small">
+        <li>FA nova em 74 anos, duração incerta, estável: conduta?</li>
+        <li>Estenose mitral moderada + FA: qual anticoagulante?</li>
+        <li>INR 1,6 por esquecimento: conduta?</li>
+        <li>Calcule o CHA₂DS₂-VA de: 70 anos, HAS, DM.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="box box-diverg">
+    <div class="lbl">Diretriz × prova (FA)</div>
+    <div class="bd">
+      <p><b>CHA₂DS₂-VA</b> (Brasil 2025) <b>× CHA₂DS₂-VASc</b> (prova C10 e lousa); corte de <b>24 h</b> (2025) <b>× 48 h</b> (v28) para cardioversão.</p>
+    </div>
+  </div>
+
+  <div class="answers">
+    <b>Respostas do autoteste:</b> (1) Anticoagular (ACOD) + betabloqueador. (2) Varfarina. (3) Adesão, repetir INR, considerar ACOD. (4) 3.
+  </div>
+</section>
+
+<section class="page-break">
+  <div class="chap-open">
+    <div class="chap-num">6</div>
+    <div class="chap-title">Doença arterial obstrutiva periférica</div>
+    <div class="stars">★★</div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ui-h">Neste capítulo</div>
+      ITB; claudicação — tratamento clínico; quando encaminhar e quando é emergência.</div>
+    <div class="card"><div class="ui-h">Cai assim</div>
+      A11/B8 e C5 (claudicação — conduta na APS).</div>
+  </div>
+
+  <!-- Fluxograma 6-1 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Dor em panturrilha ao caminhar que alivia com repouso</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">Medir ITB (índice tornozelo-braquial)</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">ITB?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>&gt; 1,40</small><br>▼</div>
+          <div class="fc-node fc-q">Não compressível → Doppler / índice dedo-braquial</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>1,00–1,40</small><br>▼</div>
+          <div class="fc-node fc-q">Normal → outra causa</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>≤ 0,90</small><br>▼</div>
+          <div class="fc-node fc-do">DAOP</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Isquemia aguda (6 Ps) ou crítica (dor de repouso, úlcera, gangrena)?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>aguda</small><br>▼</div>
+          <div class="fc-node fc-alert">Emergência (heparina + cirurgia vascular)</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>crítica</small><br>▼</div>
+          <div class="fc-node fc-alert">Vascular urgente</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-do">Parar de fumar + caminhada supervisionada + estatina de alta intensidade + AAS + cilostazol (não na IC) + controlar HAS/DM</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Limitante após tratamento?</div>
+      <div class="fc-arrow"><small>SIM</small><br>▼</div>
+      <div class="fc-node fc-do">Vascular eletivo</div>
+    </div>
+    <div class="leg">Fluxograma 6-1 — Dor na perna ao caminhar. Elaboração própria. Fontes: AHA/ACC 2024; ESC 2024; aula.</div>
+  </div>
+
+  <h2>Nível 1</h2>
+  <div class="box box-prova">
+    <div class="lbl">Alto rendimento em prova</div>
+    <div class="bd">
+      <p><b>ITB</b> = maior PAS do tornozelo (tibial posterior ou pediosa) ÷ maior PAS braquial.</p>
+      <p><b>Faixas do ITB</b> (AHA/ACC 2024): <span class="hl-y">≤ 0,90 = DAOP</span> (0,71–0,90 leve; 0,41–0,70 moderada; ≤ 0,40 grave); 0,91–0,99 limítrofe; <span class="hl-g">1,00–1,40 normal</span>; <span class="hl-r">&gt; 1,40 = artéria não compressível</span> (diabético, DRC — pode mascarar doença grave; usar índice dedo-braquial).</p>
+      <p>Todo paciente com DAOP: investigar HAS, DM, síndrome metabólica e dislipidemia — "tudo anda junto".</p>
+    </div>
+  </div>
+
+  <div class="box box-conduta">
+    <div class="lbl">Conduta — claudicação intermitente estável (C5, A11/B8), tratamento clínico na APS</div>
+    <div class="bd">
+      <ul>
+        <li>parar de fumar;</li>
+        <li><span class="hl-g">caminhada/exercício supervisionado (≥ 3x/semana por ≥ 12 semanas) — NUNCA repouso</span>;</li>
+        <li>estatina de alta intensidade;</li>
+        <li>antiagregante (AAS 100 mg ou clopidogrel);</li>
+        <li>cilostazol 100 mg 12/12 h (<span class="hl-r">contraindicado na insuficiência cardíaca</span>);</li>
+        <li>controlar HAS e DM; reavaliar a distância percorrida (ex.: 3 meses).</li>
+      </ul>
+      <p><b>Encaminhar ao vascular:</b> claudicação limitante/refratária ao tratamento clínico, dor isquêmica de repouso, úlcera/gangrena (isquemia crítica).</p>
+    </div>
+  </div>
+
+  <div class="box box-alerta">
+    <div class="lbl">Alerta — isquemia aguda</div>
+    <div class="bd">
+      <p><span class="hl-r">6 Ps: dor, palidez, ausência de pulso, parestesia, paralisia, poiquilotermia/frio = emergência</span> (heparina e cirurgia vascular).</p>
+    </div>
+  </div>
+
+  <h2>Nível 2</h2>
+  <ul class="small">
+    <li>Pentoxifilina não recomendada (AHA 2024; a v28 a lista).</li>
+    <li>DAOP sintomática é evento maior para a dislipidemia (cap. 8).</li>
+    <li>FA + DAOP → só anticoagulante (cap. 5).</li>
+  </ul>
+
+  <div class="box box-caso">
+    <div class="lbl">Caso que caiu (A11/B8)</div>
+    <div class="bd">
+      <p>67 anos, tabagista, claudicação a 150 m há 8 meses, ITB D 0,62, pulsos distais ausentes à direita, sem lesão trófica.</p>
+      <p><b>Resposta (C):</b> <span class="hl-g">cilostazol + AAS + atorvastatina + parar de fumar + caminhada programada, reavaliar em 3 meses</span>.</p>
+      <p class="small">A erra: encaminhar para revascularização sem tratar clinicamente. B erra: repouso é errado e o ITB já diagnostica. D erra: angiotomografia e vascular só se refratário/crítico.</p>
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <div class="lbl">Pegadinhas do professor</div>
+    <div class="bd"><p>ITB alto (&gt; 1,40) no diabético não é normal; repouso piora; cilostazol contraindicado na IC.</p></div>
+  </div>
+
+  <div class="box box-mnemonico">
+    <div class="lbl">Mnemônico</div>
+    <div class="bd"><p>6 Ps da isquemia aguda.</p></div>
+  </div>
+
+  <div class="box box-autoteste">
+    <div class="lbl">Autoteste</div>
+    <div class="bd">
+      <ol class="small">
+        <li>ITB 1,5 em diabético: interpretação?</li>
+        <li>Claudicação ITB 0,65: 1ª conduta?</li>
+        <li>Contraindicação do cilostazol?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="box box-diverg">
+    <div class="lbl">Diretriz × prova (ITB)</div>
+    <div class="bd">
+      <p>A lousa escreve ITB normal 0,91–1,29 e &gt; 1,3 não compressível (cortes antigos); usar <b>1,00–1,40</b> e <b>&gt; 1,40</b>.</p>
+    </div>
+  </div>
+
+  <div class="answers">
+    <b>Respostas do autoteste:</b> (1) Não compressível. (2) Tratamento clínico (5 pilares) na APS. (3) Insuficiência cardíaca.
+  </div>
+</section>
+
+<section class="page-break">
+  <div class="chap-open">
+    <div class="chap-num">7</div>
+    <div class="chap-title">TVP e insuficiência venosa</div>
+    <div class="stars">★★</div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ui-h">Neste capítulo</div>
+      Suspeita de TVP; D-dímero e Doppler; insuficiência venosa e CEAP.</div>
+    <div class="card"><div class="ui-h">Cai assim</div>
+      A12/B5 (TVP pós-artroplastia).</div>
+  </div>
+
+  <!-- Fluxograma 7-1 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Dor/edema em membro inferior</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Agudo e unilateral (edema assimétrico, empastamento, fator de risco)?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-do">Suspeita de TVP</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO (crônico, bilateral, varizes)</small><br>▼</div>
+          <div class="fc-node fc-do">Insuficiência venosa → examinar em pé, classificar CEAP → compressão (checar ITB ≥ 0,6), deambulação, elevação, flebotônico para sintomas; vascular se úlcera, complicação ou falha</div>
+        </div>
+      </div>
+      <div class="fc-arrow"><small>via TVP</small><br>▼</div>
+      <div class="fc-node fc-q">Dispneia súbita / dor torácica?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-alert">TEP → emergência (SAMU)</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-q">Probabilidade (Wells)?</div>
+        </div>
+      </div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>baixa</small><br>▼</div>
+          <div class="fc-node fc-do">D-dímero: negativo exclui; positivo → Doppler</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>alta</small><br>▼</div>
+          <div class="fc-node fc-do">Doppler prioritário (se demora: urgência para anticoagular)</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">Confirmada: anticoagulação TERAPÊUTICA (3 meses se provocada)</div>
+    </div>
+    <div class="leg">Fluxograma 7-1 — Perna com queixa. Elaboração própria. Fontes: ASH 2018; CHEST 2021; ESVS 2022; aula.</div>
+  </div>
+
+  <h2>Nível 1</h2>
+  <div class="box box-prova">
+    <div class="lbl">Alto rendimento em prova</div>
+    <div class="bd">
+      <p><b>Suspeita de TVP</b> (dor, edema assimétrico, ↑ circunferência da panturrilha, empastamento, fator de risco como cirurgia/imobilização): estimar probabilidade (Wells) → <span class="hl-y">alta probabilidade: Doppler venoso prioritário</span>; se o exame vai demorar, encaminhar para anticoagulação terapêutica na urgência (A12/B5; ASH 2018).</p>
+      <p><b>D-dímero:</b> <span class="hl-y">alto valor preditivo NEGATIVO — serve para excluir na baixa/intermediária probabilidade; positivo não diagnostica nada</span> (pós-operatório, inflamação).</p>
+    </div>
+  </div>
+
+  <div class="box box-conduta">
+    <div class="lbl">Conduta — TVP confirmada (v28; CHEST 2021)</div>
+    <div class="bd">
+      <p><span class="hl-r">Dose TERAPÊUTICA (nunca profilática)</span>. Doses:</p>
+      <ul>
+        <li>rivaroxabana 15 mg 12/12 h por 21 dias → 20 mg/dia;</li>
+        <li>apixabana 10 mg 12/12 h por 7 dias → 5 mg 12/12 h;</li>
+        <li>enoxaparina 1 mg/kg 12/12 h.</li>
+      </ul>
+      <p><b>Duração:</b> 3 meses se provocada por fator transitório; não provocada: fase estendida/indefinida (CHEST 2021) — a v28 diz "≥ 6 meses a indeterminado".</p>
+    </div>
+  </div>
+
+  <div class="box box-alerta">
+    <div class="lbl">Alerta — TEP</div>
+    <div class="bd">
+      <p><span class="hl-r">Dispneia súbita, dor torácica, taquicardia, hipoxemia = emergência</span>.</p>
+    </div>
+  </div>
+
+  <h2>Nível 2 — insuficiência venosa crônica</h2>
+  <ul class="small">
+    <li>Exame venoso com o paciente EM PÉ (deitado as varizes "somem").</li>
+    <li>CEAP clínico: C0 sem sinais; C1 telangiectasias; C2 varizes; C3 edema; C4 alterações de pele (C4a pigmentação/eczema; C4b lipodermatoesclerose/atrofia branca; C4c corona phlebectatica — CEAP 2020); <b>C5 úlcera CICATRIZADA; C6 úlcera ATIVA</b> (não inverter C5 e C6).</li>
+    <li>Tratamento: deambulação/bomba da panturrilha, elevação dos membros, perda de peso, cuidados com a pele, compressão elástica; compressão contraindicada com ITB &lt; 0,6 (ESVS 2022; a lousa diz &lt; 0,8, que é o limiar de cautela).</li>
+    <li>Flebotônicos (diosmina + hesperidina) aliviam sintomas e edema, não corrigem o refluxo; dose de bula 500 mg 12/12 h ou 1.000 mg/dia (v28; ESVS 2022 IIa).</li>
+    <li>Encaminhar ao vascular: regra prática do professor "a partir de C3"; não localizado em diretriz brasileira (a NICE encaminha varizes sintomáticas já em C2) — pendente.</li>
+    <li>Não adesão: investigar com SIFE (Sentimentos, Ideias, Funcionamento, Expectativas).</li>
+  </ul>
+
+  <div class="box box-caso">
+    <div class="lbl">Caso que caiu (A12/B5)</div>
+    <div class="bd">
+      <p>58 anos, artroplastia de joelho há 12 dias, panturrilha +4 cm, edema com cacifo, dor no trajeto venoso, estável, D-dímero 860.</p>
+      <p><b>Resposta (A):</b> <span class="hl-g">Doppler prioritário; urgência para anticoagulação se demorar</span>.</p>
+      <p class="small">B erra: AINE + atribuir D-dímero à cirurgia. C erra: repouso e repetir D-dímero. D erra: AAS não trata TVP.</p>
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <div class="lbl">Pegadinhas do professor</div>
+    <div class="bd"><p>D-dímero positivo não diagnostica; dose profilática não trata TVP; C5 cicatrizada × C6 ativa; examinar em pé.</p></div>
+  </div>
+
+  <div class="box box-autoteste">
+    <div class="lbl">Autoteste</div>
+    <div class="bd">
+      <ol class="small">
+        <li>Para que serve o D-dímero?</li>
+        <li>Úlcera venosa ativa = CEAP?</li>
+        <li>ITB 0,5 e varizes: pode compressão?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="answers">
+    <b>Respostas do autoteste:</b> (1) Excluir TVP na baixa probabilidade. (2) C6. (3) Não (&lt; 0,6).
+  </div>
+</section>
+
+<section class="page-break">
+  <div class="chap-open">
+    <div class="chap-num">8</div>
+    <div class="chap-title">Dislipidemias</div>
+    <div class="stars">★★★</div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ui-h">Neste capítulo</div>
+      Categorias de risco e metas (SBC 2025); LDL calculado e não-HDL; terapia combinada; estatina na DRC.</div>
+    <div class="card"><div class="ui-h">Cai assim</div>
+      A-D3, C-D2 e B-D1 (meta + conduta — dissertativas); C7/B11 (risco extremo fora da meta).</div>
+  </div>
+
+  <!-- Fluxograma 8-1 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Perfil lipídico</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Evento maior (IAM, SCA, AVC isquêmico, DAP sintomática)?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-q">≥ 2 eventos, ou 1 evento + ≥ 2 condições de alto risco?</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO (sem evento)</small><br>▼</div>
+          <div class="fc-node fc-q">Condição de alto risco (DM, DRC, HF, LDL ≥ 190…)?</div>
+        </div>
+      </div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-do">EXTREMO (LDL &lt; 40) → tripla</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-do">MUITO ALTO (LDL &lt; 50) → estatina AI + ezetimiba (+ iPCSK9 se fora)</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-do">ALTO (&lt; 70) → estatina AI + ezetimiba</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-do">PREVENT: baixo (&lt; 115) / intermediário (&lt; 100) / alto (&lt; 70); agravantes sobem um nível</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">Reavaliar perfil em 4–12 semanas; meta absoluta <b>E</b> ≥ 50% de redução</div>
+    </div>
+    <div class="leg">Fluxograma 8-1 — Da classificação ao tratamento. Elaboração própria. Fontes: SBC 2025; aula.</div>
+  </div>
+
+  <h2>Nível 1</h2>
+
+  <table>
+    <caption>Tabela 8-1 — Categorias de risco e metas (Diretriz Brasileira de Dislipidemias 2025). Elaboração própria.</caption>
+    <tr><th>Categoria</th><th>LDL-c (mg/dL)</th><th>Não-HDL (mg/dL)</th><th>Redução mínima</th></tr>
+    <tr><td>Baixo</td><td>&lt; 115</td><td>&lt; 145</td><td>≥ 30%</td></tr>
+    <tr><td>Intermediário</td><td>&lt; 100</td><td>&lt; 130</td><td>≥ 30%</td></tr>
+    <tr><td>Alto</td><td>&lt; 70</td><td>&lt; 100</td><td>≥ 50%</td></tr>
+    <tr><td>Muito alto</td><td>&lt; 50</td><td>&lt; 80</td><td>≥ 50%</td></tr>
+    <tr><td>Extremo</td><td>&lt; 40</td><td>&lt; 70</td><td>≥ 50%</td></tr>
+  </table>
+
+  <div class="box box-prova">
+    <div class="lbl">Alto rendimento em prova — classificação (SBC 2025, Tab. 4.2)</div>
+    <div class="bd">
+      <p><b>Eventos maiores:</b> SCA &lt; 12 meses, IAM prévio, AVC isquêmico, DAP sintomática (ITB &lt; 0,85, revascularização ou amputação).</p>
+      <p><b>Condições de alto risco:</b> ≥ 65 anos, hipercolesterolemia familiar, revascularização não ligada a evento, diabetes, hipertensão, DRC com TFG 15–59, tabagismo, LDL ≥ 100 apesar de estatina máxima + ezetimiba, evento &lt; 2 anos.</p>
+      <p><span class="hl-y">Risco EXTREMO = ≥ 2 eventos maiores, OU 1 evento maior + ≥ 2 condições de alto risco.</span> Doença aterosclerótica com 1 evento e até 1 condição = muito alto. "Doença em múltiplos territórios" não é critério de extremo.</p>
+      <p><span class="hl-r">Paciente com evento prévio ou cirurgia cardíaca/aórtica NUNCA é baixo risco.</span> "A soma de condições de alto risco ao evento maior define a categoria e a meta."</p>
+      <p><b>Sem doença aterosclerótica:</b> PREVENT (30–79 anos; &lt; 5% baixo, 5 a &lt; 20% intermediário, ≥ 20% alto); agravantes sobem um nível (história familiar de doença prematura: pai &lt; 55, mãe &lt; 65 anos; Lp(a) ≥ 50 mg/dL; PCR-us ≥ 2). A lousa escreve PREVENT 35–79 anos.</p>
+      <p><span class="hl-y">Atingir a META ABSOLUTA, não só a % de redução.</span></p>
+      <p><b>LDL calculado:</b> SBC 2025 recomenda Martin/Hopkins para todos; Friedewald (LDL = CT − HDL − TG/5) ainda aparece nas provas; com TG muito alto usar o não-HDL (= CT − HDL).</p>
+    </div>
+  </div>
+
+  <div class="box box-conduta">
+    <div class="lbl">Conduta — tratamento (SBC 2025, combinação desde o início, não mais "em degraus")</div>
+    <div class="bd">
+      <ul>
+        <li>alto risco → estatina de alta intensidade + ezetimiba;</li>
+        <li>muito alto → + iPCSK9 se não atingir;</li>
+        <li>extremo → <span class="hl-g">terapia tripla de início</span> (estatina alta intensidade + ezetimiba + iPCSK9).</li>
+      </ul>
+      <p><b>Estatinas de alta intensidade:</b> atorvastatina 40–80 mg, rosuvastatina 20–40 mg.</p>
+      <p><b>Na prova:</b> risco extremo fora da meta com estatina máxima + ezetimiba → iPCSK9 (C7/B11).</p>
+      <p><b>Na DRC:</b> atorvastatina não precisa de ajuste; rosuvastatina máximo 10 mg com TFG &lt; 30 (bula) [verif.].</p>
+    </div>
+  </div>
+
+  <h2>Nível 2</h2>
+  <ul class="small">
+    <li>Pedir função renal, CPK e transaminases basais antes da estatina.</li>
+    <li>Sinvastatina (meia-vida curta) à noite — bula, não diretriz.</li>
+    <li>Álcool/vinho tinto NÃO é prevenção cardiovascular.</li>
+    <li>Tiazídico e corticoide pioram o perfil lipídico.</li>
+    <li>Xantomas, arco corneano precoce e lipemia retinalis.</li>
+    <li>TG &gt; 500 (risco de pancreatite).</li>
+  </ul>
+
+  <div class="box box-caso">
+    <div class="lbl">Casos que caíram</div>
+    <div class="bd">
+      <p><b>C7/B11:</b> IAM há 8 meses + AVC há 3 anos (2 eventos) → extremo, meta &lt; 40; LDL 68 em rosuvastatina 40 + ezetimiba → <span class="hl-g">associar iPCSK9 (B)</span>. A erra (68 não é satisfatório); C e D erram (trocar/retirar não atinge a meta).</p>
+      <p><b>A-D3:</b> IAM há 2 anos + DM + HAS (1 evento + 2 condições) → extremo, meta &lt; 40 (não-HDL &lt; 70). LDL por Friedewald = 196 − 42 − 120/5 = 130 → fora da meta. Já em atorvastatina 80 → associar ezetimiba e, pelo risco extremo, iPCSK9 (SBC 2025: tripla).</p>
+      <p><b>C-D2:</b> angioplastia com stent há 3 anos, DM, 67 anos, ex-tabagista; LDL 92 → muito alto risco, meta &lt; 50 → fora; em rosuvastatina 40 → associar ezetimiba (e iPCSK9 se persistir). Conferir na Tab. 4.2 da SBC 2025 se a angioplastia foi por evento (IAM/SCA): nesse caso, 1 evento + DM + ≥ 65 anos = extremo (&lt; 40).</p>
+      <p><b>B-D1:</b> IAM + DM + DRC 3b (TFG 36) + 66 anos → extremo (1 evento + ≥ 2 condições), meta &lt; 40; LDL 78 em atorvastatina 80 + ezetimiba → associar iPCSK9; atorvastatina sem ajuste renal.</p>
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <div class="lbl">Pegadinhas do professor</div>
+    <div class="bd"><p>Meta absoluta; agravantes reclassificam; evento prévio nunca é baixo risco; vinho não protege; Friedewald falha com TG alto.</p></div>
+  </div>
+
+  <div class="box box-autoteste">
+    <div class="lbl">Autoteste</div>
+    <div class="bd">
+      <ol class="small">
+        <li>Metas de LDL por categoria?</li>
+        <li>IAM + AVC: categoria?</li>
+        <li>Friedewald com CT 200, HDL 40, TG 150?</li>
+        <li>Risco extremo com LDL 55 em estatina máxima + ezetimiba?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="box box-diverg">
+    <div class="lbl">Diretriz × prova (dislipidemias)</div>
+    <div class="bd">
+      <p>Martin/Hopkins (SBC 2025) × Friedewald (questões); combinação desde o início (SBC 2025) × escalonamento clássico (raciocínio das alternativas).</p>
+    </div>
+  </div>
+
+  <div class="answers">
+    <b>Respostas do autoteste:</b> (1) 115/100/70/50/40. (2) Extremo. (3) 130. (4) iPCSK9.
+  </div>
+</section>
+
+<section class="page-break">
+  <div class="chap-open">
+    <div class="chap-num">9</div>
+    <div class="chap-title">Doenças da tireoide</div>
+    <div class="stars">★★</div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ui-h">Neste capítulo</div>
+      TSH primeiro; Graves (TRAb, metimazol, gestação); hipotireoidismo e levotiroxina; nódulo (TI-RADS).</div>
+    <div class="card"><div class="ui-h">Cai assim</div>
+      A1/B13 (exame mais específico no Graves); C4 (Graves com desejo de gestar); tireotoxicose por excesso de levotiroxina ("vai cair").</div>
+  </div>
+
+  <!-- Fluxograma 9-1 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Suspeita clínica, bócio ou nódulo</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">TSH (exame inicial)</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>TSH alto</small><br>▼</div>
+          <div class="fc-node fc-q">T4 livre</div>
+          <div class="fc-arrow">▼</div>
+          <div class="fc-node fc-do">Baixo → hipotireoidismo: levotiroxina ~1,6 µg/kg/dia (idoso/cardiopata 12,5–25 µg); TSH em 6–8 semanas. Normal → subclínico: tratar se TSH ≥ 10 ou individualizar.</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>TSH baixo</small><br>▼</div>
+          <div class="fc-node fc-q">T4 livre/T3 altos → tireotoxicose. Usa levotiroxina?</div>
+          <div class="fc-row">
+            <div>
+              <div class="fc-arrow"><small>SIM</small><br>▼</div>
+              <div class="fc-node fc-do">Reduzir a dose</div>
+            </div>
+            <div>
+              <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+              <div class="fc-node fc-do">TRAb (Graves) ou cintilografia → metimazol + betabloqueador + contracepção (PTU no 1º trimestre); hemograma e TGO/TGP antes; T4 livre em 2–6 semanas.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>TSH normal</small><br>▼</div>
+          <div class="fc-node fc-do">Afasta disfunção primária</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-alert">Coma mixedematoso ou tempestade tireotóxica → emergência</div>
+    </div>
+    <div class="leg">Fluxograma 9-1 — TSH primeiro. Elaboração própria. Fontes: ATA 2014/2016/2026; aula.</div>
+  </div>
+
+  <h2>Nível 1</h2>
+  <div class="box box-prova">
+    <div class="lbl">Alto rendimento em prova</div>
+    <div class="bd">
+      <p><b>TSH é o exame inicial.</b> <span class="hl-y">Anti-TPO NÃO é rastreio</span> — só após TSH alterado, para etiologia/risco de progressão. Resultado muito discrepante da clínica → repetir antes de tratar.</p>
+      <p><b>Doença de Graves</b> (bócio difuso com sopro, oftalmopatia, tireotoxicose): <span class="hl-y">TRAb é o exame mais específico (sensibilidade 96–97%, especificidade 99% — ATA 2016)</span>; cintilografia com captação quando TRAb indisponível ou duvidoso.</p>
+      <p><b>Hipotireoidismo subclínico:</b> <span class="hl-y">tratar se TSH ≥ 10</span>; entre 4,5 e 10 individualizar (sintomas, idade &lt; 65–70).</p>
+    </div>
+  </div>
+
+  <div class="box box-conduta">
+    <div class="lbl">Conduta — tratamento (ATA 2016/2014)</div>
+    <div class="bd">
+      <p><b>Graves.</b> Metimazol é 1ª escolha (dose inicial pelo T4 livre — ver tabela) + <span class="hl-r">contracepção eficaz (teratogênico)</span>. PTU só no 1º trimestre da gestação e na crise tireotóxica (50–150 mg 3×/dia). Betabloqueador (propranolol) para sintomas adrenérgicos. Antes de iniciar: hemograma e transaminases. Seguimento: <span class="hl-g">monitorar T4 livre (+ T3), não o TSH, enquanto o TSH estiver suprimido</span>; dosar 2–6 semanas após iniciar, 4–6 semanas após ajuste, a cada 2–3 meses na manutenção.</p>
+      <p><b>Hipotireoidismo.</b> <span class="hl-g">Levotiroxina ~1,6 µg/kg/dia em jejum, 30–60 min antes do café</span>; idoso/cardiopata começa baixo (12,5–25 µg); reavaliar TSH em 6–8 semanas. Doses intermediárias existem para não partir comprimido.</p>
+      <p><b>Taquicardia em quem usa levotiroxina</b> → 1ª pergunta: qual a dose e qual o TSH? <span class="hl-y">TSH suprimido = dose excessiva → reduzir.</span></p>
+    </div>
+  </div>
+
+  <div class="box box-alerta">
+    <div class="lbl">Alerta — toxicidade e emergências</div>
+    <div class="bd">
+      <p><span class="hl-r">Febre ou dor de garganta no metimazol → suspender e fazer hemograma (agranulocitose)</span>; PTU = hepatotoxicidade.</p>
+      <p>Coma mixedematoso (hipotermia, bradicardia, hipotensão, rebaixamento) e tempestade tireotóxica (febre, taquicardia, delirium, arritmia) → transferência imediata.</p>
+    </div>
+  </div>
+
+  <table>
+    <caption>Tabela 9-1 — Metimazol: dose inicial pelo T4 livre (ATA 2016). Elaboração própria.</caption>
+    <tr><th>T4 livre</th><th>Dose de metimazol</th></tr>
+    <tr><td>1–1,5× o limite</td><td>5–10 mg</td></tr>
+    <tr><td>1,5–2×</td><td>10–20 mg</td></tr>
+    <tr><td>2–3×</td><td>30–40 mg</td></tr>
+    <tr><td>Manutenção</td><td>5–10 mg</td></tr>
+  </table>
+
+  <h2>Nível 2</h2>
+  <ul class="small">
+    <li>Investigar medicação: amiodarona (hipo OU hipertireoidismo), lítio (hipo), contraste.</li>
+    <li>Hipotireoidismo × depressão: sempre pedir função tireoidiana antes de rotular depressão.</li>
+    <li>Hormônio tireoidiano NÃO é emagrecedor.</li>
+    <li>Nódulo — ACR TI-RADS 2017: TR1 e TR2 sem PAAF; TR3 PAAF ≥ 2,5 cm (seguir ≥ 1,5); TR4 PAAF ≥ 1,5 (seguir ≥ 1,0); TR5 PAAF ≥ 1,0 (seguir ≥ 0,5). TSH baixo → cintilografia; nódulo quente (hiperfuncionante) dispensa PAAF. Bethesda I–VI (V–VI cirurgia).</li>
+    <li>Gestação (ATA 2026): quem planeja gestar troca metimazol por PTU já na pré-concepção; não tratar a eutireoidiana só por anti-TPO positivo.</li>
+  </ul>
+
+  <!-- Fluxograma 9-2 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Nódulo palpável / em USG</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">TSH baixo?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-do">Cintilografia → nódulo quente: tratar hipertireoidismo, sem PAAF</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-q">USG com ACR TI-RADS: TR1–2 sem PAAF; TR3 ≥ 2,5 cm; TR4 ≥ 1,5 cm; TR5 ≥ 1,0 cm</div>
+          <div class="fc-arrow">▼</div>
+          <div class="fc-node fc-do">PAAF (Bethesda I–VI) → V–VI: cirurgia</div>
+        </div>
+      </div>
+    </div>
+    <div class="leg">Fluxograma 9-2 — Nódulo de tireoide. Elaboração própria. Fontes: ACR TI-RADS 2017; ATA 2015.</div>
+  </div>
+
+  <div class="box box-diverg">
+    <div class="lbl">Diretriz × prova (C4)</div>
+    <div class="bd">
+      <p>A alternativa correta da C4 fala em "T4 livre a cada 2 a 4 meses" — continua a melhor opção (as outras estão erradas), mas a ATA 2016 manda dosar 2–6 semanas após o início; 2–3 meses vale para a manutenção. A v28 diz "TSH a cada 2–4 meses" na levotiroxina — errado; o certo é 6–8 semanas.</p>
+    </div>
+  </div>
+
+  <div class="box box-caso">
+    <div class="lbl">Caso que caiu (C4)</div>
+    <div class="bd">
+      <p>Mulher, 32 anos, Graves (TRAb +), deseja engravidar nos próximos meses, sem compressão.</p>
+      <p><b>Resposta (C):</b> <span class="hl-g">metimazol + T4 livre para monitorar enquanto o TSH estiver suprimido + contracepção eficaz até estabilizar.</span></p>
+      <p class="small">A erra (PTU não é preferencial para todos); B erra (não há compressão; cirurgia não é 1ª linha); D erra (iodo radioativo não é escolha com desejo de gestar). Nota ATA 2026: se a gestação for planejada logo, trocar para PTU na pré-concepção.</p>
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <div class="lbl">Pegadinhas do professor</div>
+    <div class="bd"><p>Anti-TPO não é rastreio; repetir exame discrepante; taquicardia em hipotireoideo tratado = checar dose; hipotireoidismo pode se passar por depressão.</p></div>
+  </div>
+
+  <div class="box box-autoteste">
+    <div class="lbl">Autoteste</div>
+    <div class="bd">
+      <ol class="small">
+        <li>Exame mais específico para Graves?</li>
+        <li>Antitireoidiano na gestante no 1º trimestre?</li>
+        <li>Quando reavaliar o TSH após iniciar levotiroxina?</li>
+        <li>Febre e dor de garganta em uso de metimazol?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="answers">
+    <b>Respostas do autoteste:</b> (1) TRAb. (2) PTU. (3) 6–8 semanas. (4) Suspender e fazer hemograma (agranulocitose).
+  </div>
+</section>
+
+<section class="page-break">
+  <div class="chap-open">
+    <div class="chap-num">10</div>
+    <div class="chap-title">Infecções respiratórias</div>
+    <div class="stars">★★★</div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ui-h">Neste capítulo</div>
+      Síndrome gripal × SRAG; CRB-65/CURB-65; PAC — onde tratar e com quê.</div>
+    <div class="card"><div class="ui-h">Cai assim</div>
+      A14 e C13 (SRAG — oseltamivir e internação); C14/B3 (PAC grave).</div>
+  </div>
+
+  <!-- Fluxograma 10-1 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Febre / tosse aguda</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Dispneia, SpO₂ ≤ 94%, desconforto ou cianose?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-alert">SRAG → oseltamivir 75 mg 12/12 h por 5 dias já + coletar swab + internar + notificar (SIVEP-Gripe)</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-q">Consolidação / estertores focais (PAC)?</div>
+          <div class="fc-row">
+            <div>
+              <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+              <div class="fc-node fc-do">Síndrome gripal: com fator de risco → oseltamivir (≤ 48 h) + sinais de alerta; sem fator de risco → sintomáticos</div>
+            </div>
+            <div>
+              <div class="fc-arrow"><small>SIM</small><br>▼</div>
+              <div class="fc-node fc-do">CRB-65: 0 → amoxicilina (comorbidade: amox-clav + macrolídeo), reavaliar 48–72 h; 1–2 → avaliar internação; ≥ 3 ou hipotensão/FR ≥ 30 → internar, avaliar UTI, betalactâmico + macrolídeo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="leg">Fluxograma 10-1 — Febre + tosse na UBS. Elaboração própria. Fontes: Guia de Influenza MS 2023; NT 11/2026; SBPT 2018; ATS/IDSA 2019.</div>
+  </div>
+
+  <h2>Nível 1</h2>
+  <div class="box box-prova">
+    <div class="lbl">Alto rendimento em prova</div>
+    <div class="bd">
+      <p><b>Síndrome gripal (SG):</b> início súbito com sintomas respiratórios e sistêmicos (febre — não obrigatória na definição de vigilância de 2026 —, tosse, dor de garganta, cefaleia, mialgia).</p>
+      <p><b>SRAG = SG + </b><span class="hl-r">dispneia/desconforto respiratório, pressão persistente no tórax, SpO₂ ≤ 94% em ar ambiente ou cianose</span> (vigilância: paciente hospitalizado). Os casos da prova eram SRAG mesmo sem estertores: FR 26–28, uso de musculatura/tiragem, SpO₂ 92–93% → não é "síndrome gripal sem gravidade".</p>
+      <p><b>CRB-65 na APS</b> (sem ureia): <span class="hl-y">Confusão, FR ≥ 30, PAS &lt; 90 ou PAD ≤ 60, idade ≥ 65</span>. 0 = ambulatorial; 1–2 = avaliar; 3–4 = internação urgente. <span class="hl-r">Nenhum escore substitui o julgamento clínico</span> (comorbidade, contexto social, falha de antibiótico).</p>
+    </div>
+  </div>
+
+  <div class="box box-conduta">
+    <div class="lbl">Conduta — influenza e PAC ambulatorial</div>
+    <div class="bd">
+      <p><b>SRAG:</b> <span class="hl-g">oseltamivir 75 mg 12/12 h por 5 dias, iniciar de imediato, independentemente do tempo de sintoma</span>; internar; coletar secreção nasofaríngea; notificar (SIVEP-Gripe, em até 24 h).</p>
+      <p><b>SG com fator de risco</b> (≥ 60 anos, doença crônica — DM, asma, cardiopatia —, gestante, imunossupressão etc.): oseltamivir de preferência ≤ 48 h, tratamento ambulatorial e sinais de alerta para retorno.</p>
+      <p><b>PAC ambulatorial:</b> hígido → amoxicilina (500 mg 8/8 h ou 875 mg 12/12 h; ATS/IDSA 1 g 8/8 h); comorbidade → amoxicilina-clavulanato + macrolídeo, ou quinolona respiratória. Duração ≥ 5 dias (ATS/IDSA) / 5–7 dias (SBPT); a lousa diz 7–10 dias.</p>
+    </div>
+  </div>
+
+  <div class="box box-alerta">
+    <div class="lbl">Alerta — PAC grave (ATS/IDSA 2019)</div>
+    <div class="bd">
+      <p>1 critério maior (choque com vasopressor ou ventilação mecânica) <b>ou</b> ≥ 3 menores (FR ≥ 30, PaO₂/FiO₂ ≤ 250, multilobar, confusão, ureia elevada, leucopenia &lt; 4.000, plaquetas &lt; 100 mil, hipotermia &lt; 36 °C, hipotensão exigindo volume) → <span class="hl-r">internar, avaliar UTI, betalactâmico + macrolídeo</span>.</p>
+    </div>
+  </div>
+
+  <table>
+    <caption>Tabela 10-1 — Escores de gravidade da PAC. Elaboração própria. Fontes: SBPT 2018.</caption>
+    <tr><th>Escore</th><th>Parâmetros</th><th>Local</th></tr>
+    <tr><td>CRB-65 (APS)</td><td>Confusão, FR ≥ 30, PAS &lt; 90 ou PAD ≤ 60, idade ≥ 65</td><td>0 = ambulatorial; 1–2 = avaliar; 3–4 = internação urgente</td></tr>
+    <tr><td>CURB-65</td><td>+ Ureia &gt; 50 mg/dL</td><td>0–1 ambulatorial; 2 considerar internação; ≥ 3 internação/UTI</td></tr>
+  </table>
+
+  <h2>Nível 2</h2>
+  <ul class="small">
+    <li>Resfriado comum é viral: NÃO usar antibiótico.</li>
+    <li>Faringoamigdalite estreptocócica: penicilina benzatina 1,2 milhão UI dose única ou amoxicilina 500 mg 8/8 h por 10 dias (IDSA 2012); a IDSA pede teste rápido/cultura, não só o escore clínico.</li>
+    <li>Quinolona respiratória pode mascarar tuberculose (atividade antimicobacteriana): evitar empírica na suspeita de TB.</li>
+    <li>Busca ativa após prescrição.</li>
+  </ul>
+
+  <div class="box box-diverg">
+    <div class="lbl">Diretriz × lousa</div>
+    <div class="bd">
+      <p>SpO₂ ≤ 94% (lousa "&lt; 94%"); oseltamivir "até o 3º dia" da lousa não consta no guia (na SRAG, sem limite de tempo); duração da PAC 7–10 dias (lousa) × ≥ 5 dias (diretriz); notificação no SIVEP-Gripe (a v28 diz SINAN).</p>
+    </div>
+  </div>
+
+  <div class="box box-caso">
+    <div class="lbl">Caso que caiu (C14/B3)</div>
+    <div class="bd">
+      <p>Homem, 68 anos, tabagista, febre, FR 32, PA 88/58, sem confusão, consolidação em base direita.</p>
+      <p><b>Resposta (A):</b> CRB-65 = 3 (FR, PA, idade) → <span class="hl-g">internar, avaliar UTI, betalactâmico + macrolídeo.</span></p>
+      <p class="small">B e D erram (ambulatorial em paciente grave; ausência de confusão não exclui gravidade); C erra (monoterapia com macrolídeo oral na PAC grave).</p>
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <div class="lbl">Pegadinhas do professor</div>
+    <div class="bd"><p>CRB-65 é o da APS; escore não substitui o julgamento; resfriado não leva antibiótico; quinolona mascara TB.</p></div>
+  </div>
+
+  <div class="box box-mnemonico">
+    <div class="lbl">Mnemônico</div>
+    <div class="bd"><p>CURB-65 = <b>C</b>onfusão, <b>U</b>reia, <b>R</b>espiração ≥ 30, <b>B</b>aixa pressão, <b>65</b> anos.</p></div>
+  </div>
+
+  <div class="box box-autoteste">
+    <div class="lbl">Autoteste</div>
+    <div class="bd">
+      <ol class="small">
+        <li>SRAG: oseltamivir só até 48 h?</li>
+        <li>CRB-65 de um paciente de 70 anos com FR 32?</li>
+        <li>PAC grave: esquema antibiótico?</li>
+        <li>Onde notificar a SRAG?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="answers">
+    <b>Respostas do autoteste:</b> (1) Não, iniciar sempre, independentemente do tempo de sintoma. (2) 2 (idade ≥ 65 + FR ≥ 30). (3) Betalactâmico + macrolídeo. (4) SIVEP-Gripe.
+  </div>
+</section>
+
+<section class="page-break">
+  <div class="chap-open">
+    <div class="chap-num">11</div>
+    <div class="chap-title">Infecção do trato urinário</div>
+    <div class="stars">★★</div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ui-h">Neste capítulo</div>
+      Cistite não complicada; ITU no homem; pielonefrite e obstrução; bacteriúria assintomática.</div>
+    <div class="card"><div class="ui-h">Cai assim</div>
+      A10/B9 (ITU no homem); C6 (pielonefrite obstrutiva).</div>
+  </div>
+
+  <!-- Fluxograma 11-1 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Disúria / polaciúria / urgência</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Febre, dor lombar, Giordano +, vômitos?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM — pielonefrite</small><br>▼</div>
+          <div class="fc-node fc-q">Sepse, vômitos, obstrução (hidronefrose), gestante?</div>
+          <div class="fc-row">
+            <div>
+              <div class="fc-arrow"><small>SIM</small><br>▼</div>
+              <div class="fc-node fc-alert">Internar, ATB IV, desobstruir se obstrução</div>
+            </div>
+            <div>
+              <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+              <div class="fc-node fc-do">Ciprofloxacino 7 d ou levofloxacino 5 d (resistência &lt; 10%); urocultura; reavaliar 48–72 h</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-q">Quem é?</div>
+          <div class="fc-row">
+            <div>
+              <div class="fc-arrow"><small>mulher não gestante</small><br>▼</div>
+              <div class="fc-node fc-do">Nitrofurantoína 5 d ou fosfomicina DU</div>
+            </div>
+            <div>
+              <div class="fc-arrow"><small>gestante</small><br>▼</div>
+              <div class="fc-node fc-do">Tratar com urocultura (fosfomicina, nitrofurantoína longe do termo, cefalexina)</div>
+            </div>
+            <div>
+              <div class="fc-arrow"><small>homem</small><br>▼</div>
+              <div class="fc-node fc-do">Urocultura + investigar (USG) + ≥ 7 d</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">Urocultura + sem sintomas → só tratar gestante ou pré-procedimento urológico</div>
+    </div>
+    <div class="leg">Fluxograma 11-1 — ITU na APS. Elaboração própria. Fontes: EAU 2026; IDSA 2019/2025; aula.</div>
+  </div>
+
+  <h2>Nível 1</h2>
+  <div class="box box-prova">
+    <div class="lbl">Alto rendimento em prova</div>
+    <div class="bd">
+      <p><b>Cistite não complicada na mulher:</b> diagnóstico clínico (urocultura não obrigatória).</p>
+      <p><b>ITU recorrente:</b> <span class="hl-y">≥ 2 episódios em 6 meses ou ≥ 3 em 12 meses</span>.</p>
+      <p><b>Bacteriúria assintomática:</b> <span class="hl-y">tratar SÓ gestante e antes de procedimento urológico invasivo</span>; idoso assintomático com urocultura positiva NÃO trata (IDSA 2019).</p>
+      <p><span class="hl-r">Fenazopiridina isolada NÃO trata ITU.</span></p>
+    </div>
+  </div>
+
+  <div class="box box-conduta">
+    <div class="lbl">Conduta — cistite, ITU no homem e pielonefrite</div>
+    <div class="bd">
+      <p><b>Cistite (mulher):</b> <span class="hl-g">nitrofurantoína 100 mg 6/6 h por 5 dias</span> ("5 dias; não 3 — sulfa/quinolona — nem 7"); fosfomicina trometamol 3 g dose única; SMX-TMP 800/160 mg 12/12 h 3 dias só se resistência local &lt; 20%. Evitar fluoroquinolona na cistite (toxicidade em tendão, músculo, nervo, SNC; resistência). Nitrofurantoína de preferência à noite, após urinar, para ficar concentrada na bexiga.</p>
+      <p><b>ITU no homem:</b> visão clássica (prova, v28) = <span class="hl-y">ITU complicada por definição</span> → investigar causa estrutural/obstrutiva (USG; próstata, litíase) e tratar ≥ 7 dias; gabarito proposto: ciprofloxacino 7–10 dias + USG.</p>
+      <p><b>Pielonefrite ambulatorial</b> (estável, tolera VO): ciprofloxacino 500 mg 12/12 h por 7 dias ou levofloxacino 750 mg 5 dias, se resistência &lt; 10%; grave/sepse/vômitos/obstrução → internar.</p>
+    </div>
+  </div>
+
+  <div class="box box-alerta">
+    <div class="lbl">Alerta — pielonefrite obstrutiva</div>
+    <div class="bd">
+      <p>Cálculo com hidronefrose = <span class="hl-r">emergência urológica: internar + antibiótico IV de amplo espectro + desobstrução urgente</span>.</p>
+    </div>
+  </div>
+
+  <table>
+    <caption>Tabela 11-1 — Cistite não complicada na mulher: 1ª linha (EAU 2026). Elaboração própria.</caption>
+    <tr><th>Fármaco</th><th>Posologia</th></tr>
+    <tr><td>Nitrofurantoína</td><td>100 mg 6/6 h por 5 dias</td></tr>
+    <tr><td>Fosfomicina trometamol</td><td>3 g dose única</td></tr>
+    <tr><td>SMX-TMP</td><td>800/160 mg 12/12 h por 3 dias (só se resistência local &lt; 20%)</td></tr>
+  </table>
+
+  <h2>Nível 2</h2>
+  <ul class="small">
+    <li>Gestante: fosfomicina, nitrofurantoína (evitar perto do termo), cefalexina, amoxicilina.</li>
+    <li>Orientações: urinar após relação, hidratação, estrogênio vaginal na menopausa.</li>
+  </ul>
+
+  <div class="box box-diverg">
+    <div class="lbl">Diretriz × prova (A10/B9)</div>
+    <div class="bd">
+      <p><b>ITU no homem</b> — EAU 2026: cistite no homem com SMX-TMP por 7 dias (evitar quinolona na cistite) e ITU febril/prostatite ≥ 14 dias; IDSA 2025: sexo masculino deixou de tornar a ITU complicada por si só. O gabarito da prova segue a visão clássica (cipro 7–10 dias + USG).</p>
+      <p>Resistência ao ciprofloxacino: o professor citou ~70% em SP; não há fonte publicada para ITU comunitária (Brasil 2019–22: 27–38% em cepas sem ESBL; 77–90% nas ESBL+) — apresentar como opinião do professor. Duração da nitrofurantoína: 5 dias (professor, EAU) × 5–7 (v28) × 3–7 (lousa). Norfloxacino 3–7 dias da lousa para pielonefrite: sem respaldo.</p>
+    </div>
+  </div>
+
+  <div class="box box-caso">
+    <div class="lbl">Caso que caiu (A10/B9)</div>
+    <div class="bd">
+      <p>Homem, 58 anos, HPB, cistite com urocultura E. coli sensível.</p>
+      <p><b>Gabarito proposto (B):</b> <span class="hl-g">ciprofloxacino 7–10 dias + USG</span>, visão de "ITU complicada no homem".</p>
+      <p class="small">A erra (nitrofurantoína não atinge próstata; urocultura de controle não é rotina); C erra (fosfomicina dose única é para cistite não complicada na mulher); D erra (3 dias é curto para homem; encaminhar ao urologista não é a 1ª conduta). Ver a caixa Diretriz × prova.</p>
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <div class="lbl">Pegadinhas do professor</div>
+    <div class="bd"><p>Idoso assintomático com urocultura positiva não trata; nitrofurantoína 5 dias; fenazopiridina não trata; homem = investigar.</p></div>
+  </div>
+
+  <div class="box box-autoteste">
+    <div class="lbl">Autoteste</div>
+    <div class="bd">
+      <ol class="small">
+        <li>Cistite na mulher: 2 opções de 1ª linha?</li>
+        <li>Pielonefrite com hidronefrose por cálculo?</li>
+        <li>Bacteriúria assintomática em idoso?</li>
+        <li>Definição de ITU recorrente?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="answers">
+    <b>Respostas do autoteste:</b> (1) Nitrofurantoína 5 d e fosfomicina 3 g DU. (2) Internar, ATB IV, desobstruir. (3) Não tratar. (4) ≥ 2 em 6 meses ou ≥ 3 em 12 meses.
+  </div>
+</section>
+
+<section class="page-break">
+  <div class="chap-open">
+    <div class="chap-num">12</div>
+    <div class="chap-title">Tuberculose</div>
+    <div class="stars">★★</div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ui-h">Neste capítulo</div>
+      Suspeita e diagnóstico; esquema básico; TB no HIV; contatos e infecção latente.</div>
+    <div class="card"><div class="ui-h">Cai assim</div>
+      C8/B6 (TB miliar no HIV com baciloscopia negativa).</div>
+  </div>
+
+  <!-- Fluxograma 12-1 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Tosse ≥ 3 semanas (PVHIV: qualquer tosse), febre, sudorese, emagrecimento</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">TRM-TB (2 amostras) + Rx de tórax + teste de HIV</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">TRM-TB detectado?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-do">Notificar; RHZE 2 meses + RH 4 meses; TDO; examinar contatos</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>Resistência à rifampicina</small><br>▼</div>
+          <div class="fc-node fc-alert">Referência</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO detectado, alta suspeita</small><br>▼</div>
+          <div class="fc-node fc-do">PVHIV, miliar ou Rx sugestivo → RHZE empírico + cultura/hemocultura</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">PVHIV?</div>
+      <div class="fc-arrow"><small>SIM</small><br>▼</div>
+      <div class="fc-node fc-do">TARV em até 7 dias (meningite: 4ª–6ª semana); dolutegravir 12/12 h com rifampicina</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-alert">Hemoptise &gt; 200 mL, insuficiência respiratória, rebaixamento → internar</div>
+    </div>
+    <div class="leg">Fluxograma 12-1 — Sintomático respiratório. Elaboração própria. Fontes: MS; PCDT HIV 2023; Fluxogramas aids avançada 2026.</div>
+  </div>
+
+  <h2>Nível 1</h2>
+  <div class="box box-prova">
+    <div class="lbl">Alto rendimento em prova</div>
+    <div class="bd">
+      <p><b>Suspeita.</b> Sintomático respiratório: tosse ≥ 3 semanas (em PVHIV, qualquer duração), febre vespertina, sudorese noturna, perda de peso → <span class="hl-y">TRM-TB no escarro (exame inicial de escolha)</span>, radiografia de tórax, teste de HIV. <span class="hl-g">Cultura com teste de sensibilidade confirma (padrão-ouro)</span>.</p>
+      <p><b>TB miliar/disseminada em PVHIV com baciloscopia negativa:</b> <span class="hl-r">iniciar RIPE empírico já</span> (diagnóstico clínico-radiológico), prosseguindo cultura de escarro e hemocultura para micobactérias, sem esperar confirmação. LF-LAM reagente também autoriza iniciar.</p>
+    </div>
+  </div>
+
+  <div class="box box-conduta">
+    <div class="lbl">Conduta — esquema básico e contatos</div>
+    <div class="bd">
+      <p><b>Esquema básico adulto:</b> <span class="hl-g">2RHZE + 4RH = 6 meses</span>, comprimidos de dose fixa combinada por peso (20–35 kg: 2 cp; 36–50 kg: 3; 51–70 kg: 4; &gt; 70 kg: 5). Notificação compulsória; tratamento diretamente observado; testar HIV.</p>
+      <p><b>Efeitos adversos:</b> isoniazida → neuropatia PERIFÉRICA (piridoxina previne); etambutol → neurite ÓPTICA; R, H, Z → hepatotoxicidade; rifampicina → urina alaranjada e interações.</p>
+      <p><b>Contatos e infecção latente (ILTB):</b> contato sintomático → investigar TB ativa (TRM-TB + Rx); assintomático → PT ≥ 5 mm ou IGRA positivo → tratar ILTB após excluir TB ativa; PVHIV com CD4 ≤ 350 (ou contato) trata ILTB sem PT. <span class="hl-y">Esquema preferencial: 3HP</span> (isoniazida + rifapentina semanal, 12 doses; &gt; 14 anos; não na gestação/lactação); alternativas 4R, 6H/9H; piridoxina em grupos de risco.</p>
+    </div>
+  </div>
+
+  <div class="box box-alerta">
+    <div class="lbl">Alerta — gravidade e hepatotoxicidade</div>
+    <div class="bd">
+      <p><span class="hl-r">Hemoptise &gt; 200 mL/24 h, desconforto respiratório, rebaixamento → internar.</span> Hepatotoxicidade: suspender se transaminases ≥ 5× LSN, ou ≥ 3× com sintomas/icterícia.</p>
+    </div>
+  </div>
+
+  <h2>Nível 2</h2>
+  <ul class="small">
+    <li>Isolamento respiratório: ~15 dias de tratamento com melhora clínica, considerando a negativação da baciloscopia (lousa: 14 dias).</li>
+    <li>IGRA já é oferecido no SUS para grupos definidos.</li>
+    <li>TARV na TB: iniciar em até 7 dias após o início do tratamento da TB, qualquer CD4; na meningite tuberculosa, entre a 4ª e a 6ª semana. Dolutegravir 50 mg 12/12 h com rifampicina, mantido 15 dias após.</li>
+  </ul>
+
+  <!-- Fluxograma 12-2 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Contato de TB pulmonar</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Sintomático?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-do">Investigar TB ativa (TRM-TB + Rx)</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-q">PVHIV com CD4 ≤ 350 ou criança &lt; 5 anos?</div>
+        </div>
+      </div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-do">Excluir TB ativa → tratar ILTB sem PT</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO → PT ou IGRA</small><br>▼</div>
+          <div class="fc-node fc-q">PT ≥ 5 mm ou IGRA +?</div>
+        </div>
+      </div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM, Rx normal</small><br>▼</div>
+          <div class="fc-node fc-do">Tratar ILTB (3HP preferencial; 4R; 6H/9H)</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>PT &lt; 5 mm</small><br>▼</div>
+          <div class="fc-node fc-q">Repetir em 8 semanas</div>
+        </div>
+      </div>
+    </div>
+    <div class="leg">Fluxograma 12-2 — Contatos e ILTB. Elaboração própria. Fontes: MS NI 2024 (via SMS-SP NI 05/2024); v28.</div>
+  </div>
+
+  <div class="box box-diverg">
+    <div class="lbl">Diretriz × prova</div>
+    <div class="bd">
+      <p>TARV na TB: diretriz ≤ 7 dias × v28/lousa 2/8 semanas; TRM-TB <b>não</b> é padrão-ouro (a lousa o chama de padrão-ouro — errado; o padrão-ouro é a cultura); isolamento 15 dias × 14.</p>
+    </div>
+  </div>
+
+  <div class="box box-caso">
+    <div class="lbl">Caso que caiu (C8/B6)</div>
+    <div class="bd">
+      <p>45 anos, HIV sem TARV, CD4 90, febre há 6 semanas, sudorese, −8 kg, Rx miliar, hepatoesplenomegalia, tubérculos coroides, baciloscopia negativa.</p>
+      <p><b>Resposta (A):</b> <span class="hl-g">RIPE imediato + cultura e hemocultura.</span></p>
+      <p class="small">B e C erram (esperar ou só tomografia atrasam tratamento de doença letal); D erra (isoniazida isolada em TB ativa = monoterapia, seleciona resistência).</p>
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <div class="lbl">Pegadinhas do professor</div>
+    <div class="bd"><p>Neuropatia periférica = isoniazida × neurite óptica = etambutol; nunca tratar TB com um só fármaco; excluir TB ativa antes da ILTB; baciloscopia negativa não exclui TB no HIV.</p></div>
+  </div>
+
+  <div class="box box-mnemonico">
+    <div class="lbl">Mnemônico</div>
+    <div class="bd"><p>"2 RIPE + 4 RI".</p></div>
+  </div>
+
+  <div class="box box-autoteste">
+    <div class="lbl">Autoteste</div>
+    <div class="bd">
+      <ol class="small">
+        <li>Esquema básico?</li>
+        <li>Contato assintomático com PT 7 mm e Rx normal?</li>
+        <li>Quando iniciar TARV num paciente com TB pulmonar?</li>
+        <li>Visão turva em uso de RIPE?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="answers">
+    <b>Respostas do autoteste:</b> (1) 2RHZE + 4RH. (2) Tratar ILTB (3HP). (3) Até 7 dias. (4) Etambutol.
+  </div>
+</section>
+
+<section class="page-break">
+  <div class="chap-open">
+    <div class="chap-num">13</div>
+    <div class="chap-title">IST: sífilis e HIV</div>
+    <div class="stars">★★★</div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ui-h">Neste capítulo</div>
+      Estágios e tratamento da sífilis; neurossífilis; coinfecção com HIV; HIV recém-diagnosticado na APS; PEP e PrEP.</div>
+    <div class="card"><div class="ui-h">Cai assim</div>
+      A6/B14 e C-D3 (neurossífilis), C11 (sífilis secundária + HIV), A13 (HIV com CD4 86).</div>
+  </div>
+
+  <!-- Fluxograma 13-1 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Teste rápido treponêmico reagente</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">VDRL com título + avaliar estágio</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Sintomas neurológicos/oculares/auditivos?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-alert">Punção lombar + cristalina 18–24 MUI/dia IV por 14 dias (especializado)</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-q">Recente (&lt; 1 ano: primária, secundária, latente recente)?</div>
+        </div>
+      </div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-do">Benzatina 2,4 MUI DU</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO ou ignorada</small><br>▼</div>
+          <div class="fc-node fc-do">2,4 MUI semanal × 3 (intervalo ≤ 14 dias; gestante ≤ 7)</div>
+        </div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">Para todos: notificar; testar HIV/hepatites; tratar parcerias de 90 dias; VDRL trimestral (gestante mensal); explicar Jarisch-Herxheimer</div>
+    </div>
+    <div class="leg">Fluxograma 13-1 — Sífilis. Elaboração própria. Fontes: PCDT IST 2022.</div>
+  </div>
+
+  <h2>Nível 1 — Sífilis</h2>
+  <div class="box box-prova">
+    <div class="lbl">Alto rendimento em prova</div>
+    <div class="bd">
+      <p><b>Clínica.</b> <span class="hl-y">Cancro duro INDOLOR</span> (passa despercebido); secundária: exantema palmoplantar não pruriginoso, linfadenopatia; latente; terciária.</p>
+      <p><b>Diagnóstico.</b> Teste treponêmico (teste rápido) + não treponêmico (VDRL com titulação).</p>
+      <p><b>Seguimento.</b> VDRL trimestral até 12 meses (gestante mensal); <span class="hl-g">resposta adequada = queda de 2 diluições em 6 meses (recente) / 12 meses (tardia)</span>.</p>
+    </div>
+  </div>
+
+  <div class="box box-conduta">
+    <div class="lbl">Conduta — tratamento (PCDT IST 2022, vigente)</div>
+    <div class="bd">
+      <p><b>Sífilis recente</b> (primária, secundária, latente &lt; 1 ano): <span class="hl-g">benzilpenicilina benzatina 2,4 milhões UI IM dose única</span>.</p>
+      <p><b>Tardia/latente de duração ignorada:</b> 2,4 milhões UI/semana por 3 semanas (7,2 milhões) — intervalo máximo entre doses 14 dias (gestante 7 dias), senão reiniciar.</p>
+      <p><b>Coinfecção HIV:</b> mesmo esquema da população geral; punção lombar só se sintomas neurológicos/oftalmológicos, terciária ativa ou falha.</p>
+      <p><b>Medidas obrigatórias além do remédio:</b> notificar (compulsória), testar HIV, hepatites B/C e outras IST, convocar e tratar parcerias dos últimos 90 dias (benzatina 2,4 milhões UI DU), seguimento com VDRL.</p>
+      <p><b>Gestante:</b> só a penicilina benzatina trata adequadamente. <b>Alternativas fora da gestação:</b> doxiciclina 100 mg 12/12 h por 15 dias (recente) / 30 dias (tardia); ceftriaxona só na neurossífilis.</p>
+      <p><span class="hl-r">Reação de Jarisch-Herxheimer (febre, mal-estar nas primeiras 24 h) NÃO é alergia — não suspender</span>; avisar antes.</p>
+    </div>
+  </div>
+
+  <div class="box box-alerta">
+    <div class="lbl">Alerta — neurossífilis</div>
+    <div class="bd">
+      <p>Inclui ocular e otológica (uveíte, visão turva, cefaleia, ataxia, Romberg, perda da sensibilidade vibratória, pupilas lentas, confusão): punção lombar (VDRL no líquor, celularidade, proteínas) + <span class="hl-r">benzilpenicilina cristalina 18–24 milhões UI/dia IV (3–4 milhões 4/4 h) por 14 dias</span>; encaminhar a serviço especializado; seguimento do líquor a cada 6 meses até normalizar.</p>
+    </div>
+  </div>
+
+  <h2>Nível 1 — HIV</h2>
+  <div class="box box-conduta">
+    <div class="lbl">Conduta — HIV recém-diagnosticado</div>
+    <div class="bd">
+      <p><b>Diagnóstico:</b> dois testes rápidos reagentes de fabricantes diferentes (TR Duo HIV/sífilis pode ser o 1º; confirmar com TR só de HIV).</p>
+      <p><b>TARV para todos, qualquer CD4:</b> <span class="hl-g">tenofovir 300 + lamivudina 300 + dolutegravir 50 mg, 1x/dia</span>; com rifampicina, dolutegravir 50 mg 12/12 h até 15 dias após.</p>
+      <p><b>Cuidado compartilhado:</b> articular avaliação prioritária no Serviço de Atenção Especializada. TARV na TB: ver cap. 12 (até 7 dias).</p>
+    </div>
+  </div>
+
+  <table>
+    <caption>Tabela 13-1 — Profilaxias por CD4. Elaboração própria. Fonte: MS aids avançada 2026.</caption>
+    <tr><th>Profilaxia</th><th>Corte de CD4</th><th>Esquema</th></tr>
+    <tr><td>Pneumocistose</td><td>&lt; 200</td><td>SMX-TMP 800/160 mg 3x/semana (ou diário)</td></tr>
+    <tr><td>Toxoplasmose</td><td>&lt; 100 com IgG +</td><td>SMX-TMP 800/160 mg 1x/dia</td></tr>
+    <tr><td>MAC</td><td>&lt; 50 e sem TARV</td><td>Azitromicina 1.200–1.500 mg/semana</td></tr>
+    <tr><td>Tuberculose</td><td>≤ 350</td><td>Tratar ILTB (independe da PT) após excluir TB ativa: isoniazida + piridoxina ou 3HP</td></tr>
+  </table>
+  <p class="small">Suspender com CD4 &gt; 200 por &gt; 3 meses e carga viral &lt; 50.</p>
+
+  <!-- Fluxograma 13-2 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Dois testes rápidos reagentes (fabricantes diferentes)</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">Carga viral, CD4, sorologias (toxo, sífilis, hepatites), PT/IGRA, Rx</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">TARV para todos (TDF + 3TC + DTG) + articular SAE</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">CD4?</div>
+      <div class="fc-row">
+        <div><div class="fc-arrow"><small>&lt; 200</small></div><div class="fc-node fc-do">SMX-TMP 3x/semana</div></div>
+        <div><div class="fc-arrow"><small>&lt; 100 + IgG toxo +</small></div><div class="fc-node fc-do">SMX-TMP diário</div></div>
+        <div><div class="fc-arrow"><small>&lt; 50 sem TARV</small></div><div class="fc-node fc-do">Azitromicina semanal</div></div>
+        <div><div class="fc-arrow"><small>≤ 350</small></div><div class="fc-node fc-do">Excluir TB ativa → ILTB</div></div>
+      </div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-alert">Sintomas de TB: investigar antes da ILTB; TB ativa: tratar TB e iniciar TARV em até 7 dias</div>
+    </div>
+    <div class="leg">Fluxograma 13-2 — HIV recém-diagnosticado na APS. Elaboração própria. Fontes: PCDT HIV 2023; MS aids avançada 2026.</div>
+  </div>
+
+  <h2>Nível 2</h2>
+  <ul class="small">
+    <li>PEP: até 72 h da exposição, TDF/3TC + DTG por 28 dias.</li>
+    <li>PrEP: TDF/FTC diária ou sob demanda 2+1+1 (2 cp 2–24 h antes, 1 cp 24 h e 1 cp 48 h depois) para homens cis/HSH e outros grupos definidos; proteção em 7 dias (mulheres cis e quem usa estradiol) e 2 h (demais).</li>
+    <li>Lidocaína 2% sem vasoconstritor como diluente da benzatina reduz a dor.</li>
+    <li>Exantema não pruriginoso que não responde a corticoide/antialérgico em adulto sexualmente ativo → pensar sífilis secundária.</li>
+  </ul>
+
+  <div class="box box-caso">
+    <div class="lbl">Casos que caíram (A6, C11, A13)</div>
+    <div class="bd">
+      <p><b>A6:</b> cefaleia, parestesias, uveíte, VDRL 1:32, sem tratamento → <span class="hl-g">LCR + cristalina 18–24 MUI/dia IV por 14 dias (A)</span>. B erra (benzatina não trata neurossífilis); C e D erram (doxiciclina/azitromicina não são esquema de neurossífilis).</p>
+      <p><b>C11:</b> úlcera indolor + exantema palmoplantar + linfadenopatia, HIV + → <span class="hl-g">benzatina como na população geral + TARV + notificar + parcerias (D)</span>. A erra (HIV sozinho não exige esquema de neurossífilis); B erra (não atrasar); C erra (doxiciclina não é 1ª escolha).</p>
+      <p><b>A13:</b> CD4 86, IgG toxo +, PT 11 mm, Rx normal → <span class="hl-g">SAE + TARV + SMX-TMP diário (profilaxia de pneumocistose e toxoplasmose) + ILTB após excluir TB ativa (B)</span>.</p>
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <div class="lbl">Pegadinhas do professor</div>
+    <div class="bd"><p>Cancro indolor; Jarisch-Herxheimer ≠ alergia; HIV não muda o esquema da sífilis; neurossífilis é cristalina IV, não benzatina.</p></div>
+  </div>
+
+  <div class="box box-mnemonico">
+    <div class="lbl">Mnemônico</div>
+    <div class="bd"><p>"Recente = 1 dose; tardia = 3 doses; neuro = cristalina 14 dias".</p></div>
+  </div>
+
+  <div class="box box-autoteste">
+    <div class="lbl">Autoteste</div>
+    <div class="bd">
+      <ol class="small">
+        <li>Sífilis latente de duração ignorada?</li>
+        <li>Uveíte + VDRL 1:32?</li>
+        <li>3 medidas obrigatórias além do remédio?</li>
+        <li>CD4 150: profilaxia?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="answers">
+    <b>Respostas do autoteste:</b> (1) Benzatina 2,4 MUI semanal × 3. (2) Neurossífilis: LCR + cristalina. (3) Notificar, testar HIV/IST, tratar parcerias. (4) SMX-TMP (pneumocistose).
+  </div>
+</section>
+
+<section class="page-break">
+  <div class="chap-open">
+    <div class="chap-num">14</div>
+    <div class="chap-title">Hepatites virais</div>
+    <div class="stars">★★</div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ui-h">Neste capítulo</div>
+      Marcadores da hepatite B; aguda × crônica; quando tratar; hepatite C na APS.</div>
+    <div class="card"><div class="ui-h">Cai assim</div>
+      A8/B12 (crônica HBeAg-negativa), C1 (hepatite B aguda).</div>
+  </div>
+
+  <!-- Fluxograma 14-1 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">HBsAg reagente</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">Dosar anti-HBc IgM</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Anti-HBc IgM +?</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-do">Hepatite B aguda: notificar, repouso, evitar hepatotóxicos, vacinar contactantes</div>
+          <div class="fc-arrow">▼</div>
+          <div class="fc-node fc-q">INR &gt; 1,5, encefalopatia, ascite?</div>
+          <div class="fc-arrow"><small>SIM / NÃO</small><br>▼</div>
+          <div class="fc-node fc-alert">SIM → emergência + antiviral; NÃO → seguimento</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO (IgM −, HBsAg &gt; 6 meses)</small><br>▼</div>
+          <div class="fc-node fc-do">Crônica: HBeAg, HBV-DNA, ALT (2×, intervalo ≥ 3 meses), APRI/elastografia</div>
+          <div class="fc-arrow">▼</div>
+          <div class="fc-node fc-q">DNA ≥ 2.000 + ALT ≥ 1,5× LSN, HBeAg + &gt; 30 anos, ou fibrose/cirrose?</div>
+          <div class="fc-arrow"><small>SIM / NÃO</small><br>▼</div>
+          <div class="fc-node fc-do">SIM → tratar (tenofovir/entecavir) + especialista; NÃO (DNA &lt; 2.000 + ALT normal) = inativa → seguimento periódico</div>
+        </div>
+      </div>
+    </div>
+    <div class="leg">Fluxograma 14-1 — HBsAg reagente. Elaboração própria. Fontes: PCDT Hepatite B 2023.</div>
+  </div>
+
+  <h2>Nível 1</h2>
+  <div class="box box-prova">
+    <div class="lbl">Alto rendimento em prova</div>
+    <div class="bd">
+      <p><b>Marcadores da hepatite B:</b></p>
+      <ul>
+        <li><span class="hl-b">HBsAg = antígeno = vírus presente (infecção atual)</span>;</li>
+        <li><span class="hl-b">anti-HBs = anticorpo = imunidade (cura ou vacina)</span> — trocar os dois é o erro mais comum;</li>
+        <li>anti-HBc IgM = infecção aguda (ou reativação) — "tudo que tem M é agudo";</li>
+        <li>anti-HBc total/IgG = contato prévio;</li>
+        <li>HBeAg = replicação; anti-HBe = soroconversão;</li>
+        <li><span class="hl-y">crônica = HBsAg + por &gt; 6 meses</span>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <table>
+    <caption>Tabela 14-1 — Quadro para decorar: perfil sorológico da hepatite B. Elaboração própria. Fonte: PCDT HBV 2023.</caption>
+    <tr><th>Situação</th><th>HBsAg</th><th>anti-HBc total</th><th>anti-HBc IgM</th><th>anti-HBs</th></tr>
+    <tr><td>Suscetível</td><td>−</td><td>−</td><td>−</td><td>−</td></tr>
+    <tr><td>Aguda</td><td>+</td><td>+</td><td>+</td><td>−</td></tr>
+    <tr><td>Crônica</td><td>+</td><td>+</td><td>−</td><td>−</td></tr>
+    <tr><td>Infecção passada (curada)</td><td>−</td><td>+</td><td>−</td><td>+</td></tr>
+    <tr><td>Vacinado</td><td>−</td><td>−</td><td>−</td><td>+</td></tr>
+  </table>
+
+  <div class="box box-conduta">
+    <div class="lbl">Conduta — hepatite B (PCDT HBV 2023)</div>
+    <div class="bd">
+      <p><b>Aguda (C1):</b> notificar (compulsória), repouso relativo, evitar álcool e hepatotóxicos, investigar e vacinar contactantes suscetíveis (± imunoglobulina), reavaliar clínica e laboratório; <span class="hl-y">antiviral só na forma grave</span> (INR &gt; 1,5, ou BT &gt; 3/BD &gt; 1,5 por &gt; 4 semanas, encefalopatia, ascite).</p>
+      <p><b>Crônica — tratar se:</b></p>
+      <ul>
+        <li><span class="hl-y">HBV-DNA ≥ 2.000 UI/mL (qualquer HBeAg) + ALT ≥ 1,5× o limite</span> (≥ 52 U/L homem, ≥ 37 U/L mulher) em 2 dosagens com ≥ 3 meses;</li>
+        <li>ou HBeAg + com &gt; 30 anos;</li>
+        <li>ou fibrose significativa (elastografia &gt; 9 kPa)/cirrose;</li>
+        <li>ou história familiar de hepatocarcinoma, coinfecções, manifestações extra-hepáticas.</li>
+      </ul>
+      <p><span class="hl-g">Tenofovir 300 mg/dia ou entecavir 0,5 mg/dia.</span></p>
+      <p><b>"Portador inativo"</b> exige HBeAg −, anti-HBe +, DNA &lt; 2.000 <b>E</b> ALT normal.</p>
+    </div>
+  </div>
+
+  <div class="box box-alerta">
+    <div class="lbl">Alerta — insuficiência hepática aguda</div>
+    <div class="bd">
+      <p><span class="hl-r">Sonolência, confusão, flapping, hipoglicemia, INR &gt; 1,5 → emergência.</span></p>
+    </div>
+  </div>
+
+  <h2>Nível 2</h2>
+  <ul class="small">
+    <li>Hepatite C: anti-HCV (triagem) + HCV-RNA (confirma); testar todos ≥ 18 anos ao menos uma vez; APRI &lt; 1 sem cirrose → sofosbuvir + daclatasvir 12 semanas, pode ser tratada na APS; APRI ≥ 1/Child A → sofosbuvir/velpatasvir 12 semanas. (A lousa cita glecaprevir/pibrentasvir 8 semanas — não é 1ª linha no SUS.)</li>
+    <li>Gestante HBsAg +: tenofovir a partir da 24ª semana se DNA ≥ 200.000 e/ou HBeAg + (v28: 28ª–32ª); recém-nascido: vacina + imunoglobulina nas primeiras 12–24 h.</li>
+    <li>Prevenção: vacinas A e B, preservativo, perfurocortantes, abstinência alcoólica.</li>
+  </ul>
+
+  <div class="box box-diverg">
+    <div class="lbl">Diretriz × prova</div>
+    <div class="bd">
+      <p>Critérios de tratamento: PCDT 2023 (DNA ≥ 2.000 + ALT ≥ 1,5× LSN) × v28 (DNA &gt; 20.000/2.000 + ALT &gt; 2×, diretrizes internacionais antigas); semana do tenofovir na gestante (24ª × 28ª–32ª). Consulta pública 98/2026 (preliminar) simplifica os critérios — ainda não vigente.</p>
+    </div>
+  </div>
+
+  <div class="box box-caso">
+    <div class="lbl">Casos que caíram (A8, B12, C1)</div>
+    <div class="bd">
+      <p><b>A8:</b> HBsAg + há 8 meses, ALT 132, HBeAg −, anti-HBe +, DNA 18.500 → <span class="hl-g">hepatite B crônica HBeAg-negativa com replicação ativa → avaliação para tratamento e estadiamento da fibrose (D)</span>.</p>
+      <p><b>B12:</b> mesmo paciente com ALT 32 (normal) e DNA 18.500 → gabarito proposto D; "inativa" (B) exige DNA &lt; 2.000. Nota: com ALT normal, pelo PCDT 2023 a indicação de tratar dependeria da fibrose/outros critérios — a alternativa D continua a melhor (replicação ativa → avaliação especializada).</p>
+      <p><b>C1:</b> icterícia, TGP 1.240, HBsAg +, anti-HBc IgM + → <span class="hl-g">hepatite B aguda → notificar, repouso, evitar hepatotóxicos, vacinar contactantes (B)</span>.</p>
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <div class="lbl">Pegadinhas do professor</div>
+    <div class="bd"><p>HBsAg × anti-HBs; "M é agudo"; inativa exige DNA &lt; 2.000.</p></div>
+  </div>
+
+  <div class="box box-mnemonico">
+    <div class="lbl">Mnemônico</div>
+    <div class="bd"><p>"Tudo que tem M é agudo; tudo que tem ANTI é anticorpo; AG é o vírus".</p></div>
+  </div>
+
+  <div class="box box-autoteste">
+    <div class="lbl">Autoteste</div>
+    <div class="bd">
+      <ol class="small">
+        <li>HBsAg −, anti-HBc total +, anti-HBs +?</li>
+        <li>Só anti-HBs +?</li>
+        <li>Hepatite B aguda: notifica?</li>
+        <li>Hepatite C com APRI 0,6 sem cirrose: onde tratar?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="answers">
+    <b>Respostas do autoteste:</b> (1) Infecção passada curada. (2) Vacinado. (3) Sim. (4) APS.
+  </div>
+</section>
+
+<section class="page-break">
+  <div class="chap-open">
+    <div class="chap-num">15</div>
+    <div class="chap-title">Parasitoses intestinais</div>
+    <div class="stars">★★</div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="ui-h">Neste capítulo</div>
+      Exame parasitológico certo; tratamento por parasita; Strongyloides e imunossupressão.</div>
+    <div class="card"><div class="ui-h">Cai assim</div>
+      A5 (Strongyloides antes de corticoide), C9 (hiperinfecção).</div>
+  </div>
+
+  <!-- Fluxograma 15-1 -->
+  <div class="flow">
+    <div class="fc">
+      <div class="fc-node fc-start">Diarreia, dor abdominal, prurido anal, anemia, eosinofilia, perda de peso</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-q">Sinais de alerta? (obstrução, desidratação, sangue, febre persistente, imunossupressão com febre/infiltrado)</div>
+      <div class="fc-row">
+        <div>
+          <div class="fc-arrow"><small>SIM</small><br>▼</div>
+          <div class="fc-node fc-alert">Hospital</div>
+        </div>
+        <div>
+          <div class="fc-arrow"><small>NÃO</small><br>▼</div>
+          <div class="fc-node fc-q">Vai iniciar corticoide/imunossupressão?</div>
+        </div>
+      </div>
+      <div class="fc-arrow"><small>SIM</small><br>▼</div>
+      <div class="fc-node fc-do">Rastrear Strongyloides (Baermann-Moraes) e tratar com ivermectina antes</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">Exame certo: parasitológico 3 amostras (Hoffman); Baermann-Moraes (Strongyloides); Faust (cistos); Kato-Katz (Schistosoma); fita gomada (oxiúro)</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-do">Tratamento por parasita: Ascaris/ancilóstomo → albendazol 400 mg DU · Enterobius → albendazol DU + repetir em 14 dias + contactantes · Trichuris → albendazol 3 dias · Strongyloides → ivermectina 200 µg/kg · Giardia → metronidazol 5–7 dias ou tinidazol/secnidazol DU · Ameba → metronidazol + amebicida luminal · Taenia → praziquantel · Schistosoma → praziquantel 50 mg/kg</div>
+      <div class="fc-arrow">▼</div>
+      <div class="fc-node fc-alert">Nunca dois antiparasitários juntos; nitroimidazólico sem álcool</div>
+    </div>
+    <div class="leg">Fluxograma 15-1 — Suspeita de parasitose. Elaboração própria. Fontes: SBP 2020; CDC; MS 2024; aula.</div>
+  </div>
+
+  <h2>Nível 1</h2>
+  <div class="box box-prova">
+    <div class="lbl">Alto rendimento em prova</div>
+    <div class="bd">
+      <p>O parasitológico de fezes <b>NÃO é um exame único</b>: <span class="hl-y">3 amostras</span> (classicamente em dias alternados; SBP: em até 10 dias) e o <span class="hl-y">MÉTODO certo para cada parasita</span>:</p>
+      <ul>
+        <li>Hoffman/Lutz (sedimentação espontânea) = ovos;</li>
+        <li>Faust = cistos;</li>
+        <li>Baermann-Moraes = larvas de Strongyloides;</li>
+        <li>Kato-Katz = Schistosoma.</li>
+      </ul>
+      <p><b>Oxiúro (Enterobius):</b> parasitológico quase nunca positivo → <span class="hl-y">fita gomada (Graham) de manhã, antes do banho e da evacuação</span>.</p>
+    </div>
+  </div>
+
+  <div class="box box-conduta">
+    <div class="lbl">Conduta — tratamento por parasita</div>
+    <div class="bd">
+      <p><b>Regra geral:</b> <span class="hl-g">albendazol 400 mg VO dose única</span> para a maioria das helmintíases (ascaridíase, ancilostomíase; enterobíase com repetição em 2 semanas e tratar os contactantes). Tricuríase: 400 mg/dia por 3 dias. Mebendazol 100 mg 12/12 h por 3 dias.</p>
+      <p><b>Estrongiloidíase:</b> <span class="hl-g">ivermectina 200 µg/kg por 1–2 dias é a 1ª escolha</span>. <span class="hl-y">TODO paciente que vai ser imunossuprimido (corticoide) deve ser rastreado/tratado antes.</span></p>
+      <p><b>Hiperinfecção</b> (imunossuprimido: dor abdominal, diarreia, larva currens, febre, infiltrado pulmonar): <span class="hl-r">ivermectina empírica diária até negativação</span> (CDC: até exames negativos por 2 semanas) + investigação seriada (Baermann-Moraes, escarro/lavado) + vigiar sepse por Gram-negativos. Eosinofilia pode faltar na hiperinfecção — não exclui.</p>
+    </div>
+  </div>
+
+  <div class="box box-alerta">
+    <div class="lbl">Alerta</div>
+    <div class="bd">
+      <p><span class="hl-r">Nunca dar dois antiparasitários ao mesmo tempo: tratar em sequência.</span> Nitroimidazólicos + álcool = efeito dissulfiram-like (orientar abstinência).</p>
+    </div>
+  </div>
+
+  <h2>Nível 2</h2>
+  <ul class="small">
+    <li>Giardíase: metronidazol 250 mg 8/8 h por 5–7 dias, tinidazol 2 g DU ou secnidazol 2 g DU.</li>
+    <li>Amebíase: metronidazol 500–750 mg 8/8 h por 7–10 dias seguido de amebicida luminal (CDC: paromomicina/iodoquinol; SBP: teclosan/etofamida) — a v28 diz que não precisa.</li>
+    <li>Nitazoxanida 500 mg 12/12 h por 3 dias cobre protozoários e helmintos (provavelmente fora do SUS).</li>
+    <li>Teníase: praziquantel 5–10 mg/kg DU ou niclosamida 2 g. Esquistossomose: praziquantel 50 mg/kg (adulto) e 60 mg/kg (criança) DU (MS 2024; OMS 40 mg/kg); exige contato com água doce com caramujo.</li>
+    <li>Síndrome de Löffler (ciclo larva → pulmão → tosse → deglutição → intestino): Rx seriado com infiltrado migratório.</li>
+    <li>Parasitose no diferencial de convulsão recente em área endêmica (neurocisticercose → especialista).</li>
+    <li>Prova terapêutica (albendazol empírico) é legítima sem acesso a exame.</li>
+    <li>Vermifugação em massa (OMS): prevalência ≥ 20% anual; &gt; 50% semestral.</li>
+    <li>Temas "vai cair" fora do núcleo: tricomoníase/uretrite (metronidazol 2 g DU ou 500 mg 12/12 h por 7 dias; tratar parceria — PCDT IST 2022) e H. pylori (V Consenso Brasileiro 2026: quádrupla com bismuto 10–14 dias como 1ª linha; testar e tratar até 45 anos sem alarme; teste respiratório com ureia como padrão-ouro não invasivo).</li>
+  </ul>
+
+  <div class="box box-diverg">
+    <div class="lbl">Diretriz × prova</div>
+    <div class="bd">
+      <p>Albendazol na estrongiloidíase 400 mg 2x/dia por 7 dias (CDC/SBP) × 400 mg/dia por 3 dias (v28/lousa); amebicida luminal obrigatório (CDC/SBP) × dispensável (v28); "repetir ivermectina em 14 dias" — <b>pendente</b>, não localizado.</p>
+    </div>
+  </div>
+
+  <div class="box box-caso">
+    <div class="lbl">Casos que caíram (A5, C9)</div>
+    <div class="bd">
+      <p><b>A5:</b> Strongyloides com eosinofilia, iniciará prednisona → <span class="hl-g">ivermectina 200 µg/kg + controle de cura antes da imunossupressão (B)</span>. A erra (albendazol 3 dias é esquema inferior e não espera a cura); C erra (metronidazol não trata helminto); D erra (praziquantel é para tênia/esquistossoma).</p>
+      <p><b>C9:</b> corticoide crônico, dor abdominal, larva currens, infiltrado, sem eosinofilia → <span class="hl-g">ivermectina empírica + Baermann-Moraes seriado (± escarro/lavado) + vigiar sepse por Gram-negativos (B)</span>. A erra (amostra única; ausência de eosinofilia não exclui); C erra (atrasa); D erra (ignora o parasita).</p>
+    </div>
+  </div>
+
+  <div class="box box-pegadinha">
+    <div class="lbl">Pegadinhas do professor</div>
+    <div class="bd"><p>PF não é exame único; oxiúro = fita gomada; nunca dois antiparasitários; esquistossomose exige água doce com caramujo; nitroimidazólico + álcool.</p></div>
+  </div>
+
+  <div class="box box-autoteste">
+    <div class="lbl">Autoteste</div>
+    <div class="bd">
+      <ol class="small">
+        <li>Exame para larvas de Strongyloides?</li>
+        <li>Regra geral para helmintíases?</li>
+        <li>Antes de corticoide em agricultor com eosinofilia?</li>
+        <li>Como diagnosticar oxiúro?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="answers">
+    <b>Respostas do autoteste:</b> (1) Baermann-Moraes. (2) Albendazol 400 mg DU. (3) Ivermectina. (4) Fita gomada pela manhã.
+  </div>
+</section>
+
+<section class="page-break">
+  <h1 class="sec">Divergências diretriz × lousa × v28 que mudam a resposta</h1>
+  <p class="small muted">Regra da apostila: a resposta de prova (gabarito proposto) e a diretriz mais recente aparecem lado a lado quando divergem; nunca se escolhe em silêncio. Diretrizes conferidas em 08/12/2026.</p>
+  <table>
+    <tr><th style="width:15%">Tema</th><th>Prova / lousa / v28 diz</th><th>Diretriz mais recente diz</th><th style="width:20%">O que responder</th></tr>
+    <tr><td>TARV na TB</td><td>2 sem (CD4 &lt; 50) / 8 sem (v28)</td><td>Até 7 dias para todos; meningite 4ª–6ª sem (PCDT HIV 2023; MS 2026)</td><td>7 dias (citar a regra antiga se a questão for antiga)</td></tr>
+    <tr><td>Cardioversão na FA</td><td>Corte 48 h (v28)</td><td>24 h; anticoagular ≥ 4 sem após em todos (SBC 2025; ESC 2024)</td><td>24 h + 4 semanas</td></tr>
+    <tr><td>Escore de AVC na FA</td><td>CHA₂DS₂-VASc (prova, lousa)</td><td>CHA₂DS₂-VA (SBC 2025)</td><td>Usar o que a questão pedir; VA: ≥ 2 anticoagula</td></tr>
+    <tr><td>Ritmo × frequência</td><td>Frequência como padrão (v28, lousa)</td><td>SBC 2025 prioriza ritmo em &lt; 65 anos, sintomáticos, IC</td><td>Conforme o perfil</td></tr>
+    <tr><td>Dislipidemia — tratamento</td><td>Escalonar estatina → ezetimiba → iPCSK9</td><td>Combinação desde o início (SBC 2025)</td><td>Alto: estatina AI + ezetimiba; extremo: tripla</td></tr>
+    <tr><td>LDL calculado</td><td>Friedewald (provas)</td><td>Martin/Hopkins (SBC 2025)</td><td>Friedewald na conta da prova; citar Martin/Hopkins</td></tr>
+    <tr><td>PREVENT</td><td>35–79 anos (lousa)</td><td>30–79 anos (SBC 2025)</td><td>30–79</td></tr>
+    <tr><td>ITB</td><td>Normal 0,91–1,29; &gt; 1,3 não compressível (lousa)</td><td>1,00–1,40; &gt; 1,40 (AHA/ACC 2024)</td><td>1,00–1,40</td></tr>
+    <tr><td>Compressão venosa</td><td>Contraindicada &lt; 0,8 (lousa)</td><td>&lt; 0,6; 0,6–0,8 cautela (ESVS 2022)</td><td>&lt; 0,6</td></tr>
+    <tr><td>TVP não provocada</td><td>≥ 6 meses (v28)</td><td>Fase estendida/indefinida (CHEST 2021)</td><td>Estendida</td></tr>
+    <tr><td>DPOC grupo E</td><td>"GOLD 2027" (v28)</td><td>1 exacerbação moderada desde a GOLD 2026</td><td>1 moderada = E</td></tr>
+    <tr><td>DPOC grupo A</td><td>LAMA ou LABA (lousa)</td><td>LAMA (GOLD 2027, fonte secundária)</td><td>LAMA</td></tr>
+    <tr><td>Antibiótico na exacerbação</td><td>5–7 dias (prova)</td><td>5 dias (GOLD 2026)</td><td>5 dias</td></tr>
+    <tr><td>SRAG</td><td>Febre obrigatória; SINAN (v28); SpO₂ &lt; 94% e "até o 3º dia" (lousa)</td><td>Febre não obrigatória; SIVEP-Gripe 24 h; SpO₂ ≤ 94%; oseltamivir sem limite de tempo (MS 2023; NT 11/2026)</td><td>Diretriz</td></tr>
+    <tr><td>PAC duração</td><td>7–10 dias (lousa)</td><td>≥ 5 dias (ATS/IDSA) / 5–7 (SBPT)</td><td>5–7 dias</td></tr>
+    <tr><td>TB diagnóstico</td><td>TRM-TB padrão-ouro (lousa)</td><td>TRM-TB inicial; cultura confirma (MS)</td><td>Cultura = padrão-ouro</td></tr>
+    <tr><td>Isolamento TB</td><td>14 dias (lousa)</td><td>~15 dias + melhora ± baciloscopia negativa (MS)</td><td>15 dias</td></tr>
+    <tr><td>Nitrofurantoína</td><td>5–7 dias (v28); 3–7 (lousa)</td><td>5 dias (EAU 2026; professor)</td><td>5 dias</td></tr>
+    <tr><td>ITU no homem</td><td>Complicada, cipro 7–10 d (prova)</td><td>EAU: SMX-TMP 7 d; febril ≥ 14 d; IDSA 2025: não é complicada por si só</td><td>Gabarito da prova; citar a diretriz</td></tr>
+    <tr><td>Hepatite B crônica</td><td>DNA &gt; 20.000/2.000 + ALT &gt; 2× (v28)</td><td>DNA ≥ 2.000 + ALT ≥ 1,5× LSN, HBeAg + &gt; 30 anos, fibrose (PCDT 2023)</td><td>PCDT 2023</td></tr>
+    <tr><td>Gestante HBsAg +</td><td>Tenofovir 28ª–32ª sem (v28)</td><td>A partir da 24ª semana (PCDT 2023)</td><td>24ª semana</td></tr>
+    <tr><td>Hepatite C</td><td>GLE/PIB 8 sem (lousa)</td><td>SOF + DCV 12 sem (APRI &lt; 1), APS (PCDT 2026)</td><td>PCDT 2026</td></tr>
+    <tr><td>PrEP</td><td>Só diária; 7 d anal/20 d vaginal (v28)</td><td>Diária ou 2+1+1; proteção 7 d (mulheres cis/estradiol) e 2 h (demais) (PCDT 2025)</td><td>PCDT 2025</td></tr>
+    <tr><td>MAC no HIV</td><td>Azitromicina se CD4 &lt; 50 (v28)</td><td>Só se ainda sem TARV (MS 2026)</td><td>Sem TARV</td></tr>
+    <tr><td>Metimazol — seguimento</td><td>2–4 meses (v28, prova C4)</td><td>T4L em 2–6 sem no início; 2–3 meses na manutenção (ATA 2016)</td><td>Início 2–6 sem</td></tr>
+    <tr><td>Levotiroxina — seguimento</td><td>TSH a cada 2–4 meses (v28)</td><td>6–8 semanas (ATA 2014; lousa)</td><td>6–8 semanas</td></tr>
+    <tr><td>Graves na gestação</td><td>PTU no 1º trimestre</td><td>Trocar para PTU já na pré-concepção (ATA 2026)</td><td>ATA 2026</td></tr>
+    <tr><td>Amebíase</td><td>Sem amebicida luminal (v28)</td><td>Metronidazol + amebicida luminal (CDC; SBP 2020)</td><td>Com luminal</td></tr>
+    <tr><td>Albendazol na estrongiloidíase</td><td>400 mg/dia 3 d (v28, lousa)</td><td>400 mg 2x/dia 7 d (CDC; SBP) — ivermectina é 1ª escolha</td><td>Ivermectina; se albendazol, 7 dias</td></tr>
+  </table>
+  <p class="small muted"><b>Pendentes</b> (não confirmados em fonte): repetir ivermectina em 14 dias; clopidogrel na SCA pela APS; encaminhar varizes "a partir de C3"; dose de flebotônico na diretriz; texto original da GOLD 2027; ausência de nitazoxanida/tinidazol no SUS.</p>
+</section>
+
+<section class="page-break">
+  <h1 class="sec">Gabarito comentado — 51 questões</h1>
+  <p class="small muted">Gabarito <b>proposto</b> — não há gabarito oficial. Diretrizes conferidas em 08/12/2026.</p>
+
+  <h2>Grupo A — objetivas</h2>
+  <table>
+    <tr><th style="width:8%">Cód.</th><th style="width:6%">Resp.</th><th>Por quê / armadilha das erradas</th></tr>
+    <tr><td>A1</td><td>C</td><td>TRAb é o mais específico; anti-TPO é de Hashimoto, cintilografia é funcional.</td></tr>
+    <tr><td>A2</td><td>B</td><td>Angina refratária → teste funcional; não DAPT, não trocar betabloqueador.</td></tr>
+    <tr><td>A3</td><td>A</td><td>Tríade presente → amoxicilina 5–7 d + broncodilatador + corticoide; internar não (estável).</td></tr>
+    <tr><td>A4</td><td>D</td><td>CI isolado não controla → associar formoterol/MART; montelucaste isolado e CI dose alta isolado erram.</td></tr>
+    <tr><td>A5</td><td>B</td><td>Ivermectina antes da imunossupressão; albendazol inferior, metronidazol/praziquantel errados.</td></tr>
+    <tr><td>A6</td><td>A</td><td>Neurossífilis ocular → LCR + penicilina cristalina 14 d.</td></tr>
+    <tr><td>A7</td><td>D</td><td>Anticoagular com ACOD + betabloqueador; AAS não protege; não cardioverter já.</td></tr>
+    <tr><td>A8</td><td>D</td><td>DNA 18.500 + ALT alta = replicação ativa → especialista.</td></tr>
+    <tr><td>A9</td><td>C</td><td>Nefrologista, suspender metformina, K/P, anemia/vitamina D/PTH.</td></tr>
+    <tr><td>A10</td><td>B</td><td>Homem = complicada → cipro 7–10 d + USG; ver Diretriz × prova (cap. 11).</td></tr>
+    <tr><td>A11</td><td>C</td><td>Tratamento clínico completo e reavaliar 3 m; repouso e encaminhar direto erram.</td></tr>
+    <tr><td>A12</td><td>A</td><td>Doppler prioritário; anticoagular na urgência se demorar.</td></tr>
+    <tr><td>A13</td><td>B</td><td>SAE + TARV + SMX-TMP + ILTB.</td></tr>
+    <tr><td>A14</td><td>D</td><td>SRAG → oseltamivir + internar + notificar.</td></tr>
+  </table>
+
+  <h2>Grupos C e B — objetivas</h2>
+  <table>
+    <tr><th style="width:8%">Cód.</th><th style="width:7%">Resp.</th><th style="width:10%">Cód.</th><th style="width:7%">Resp.</th><th>Nota</th></tr>
+    <tr><td>C1</td><td>B</td><td>B1</td><td>A</td><td></td></tr>
+    <tr><td>C2</td><td>A</td><td>B2</td><td>D</td><td></td></tr>
+    <tr><td>C3</td><td>C</td><td>B3</td><td>A</td><td></td></tr>
+    <tr><td>C4</td><td>C</td><td>B4</td><td>B</td><td>C4: ver nota ATA (seguimento do metimazol), cap. 9.</td></tr>
+    <tr><td>C5</td><td>B</td><td>B5</td><td>A</td><td></td></tr>
+    <tr><td>C6</td><td>D</td><td>B6</td><td>A</td><td></td></tr>
+    <tr><td>C7</td><td>B</td><td>B7</td><td>D</td><td></td></tr>
+    <tr><td>C8</td><td>A</td><td>B8</td><td>C</td><td></td></tr>
+    <tr><td>C9</td><td>B</td><td>B9</td><td>B</td><td></td></tr>
+    <tr><td>C10</td><td>C</td><td>B10</td><td>C</td><td></td></tr>
+    <tr><td>C11</td><td>D</td><td>B11</td><td>B</td><td></td></tr>
+    <tr><td>C12</td><td>C</td><td>B12</td><td>D</td><td>B12: inativa exige DNA &lt; 2.000.</td></tr>
+    <tr><td>C13</td><td>D</td><td>B13</td><td>C</td><td></td></tr>
+    <tr><td>C14</td><td>A</td><td>B14</td><td>B</td><td></td></tr>
+  </table>
+
+  <h2>Dissertativas</h2>
+  <h3>A-D1 — DPOC: classificar e tratar</h3>
+  <p class="small">GOLD 2 (VEF₁ 64%), grupo E (1 exacerbação moderada) → LABA + LAMA; CI só se eosinófilos ≥ 300; parar de fumar, vacinas, reabilitação.</p>
+  <h3>A-D2 — SCA: sinais de alerta e conduta na APS</h3>
+  <p class="small">≥ 5 sinais (dor em repouso ~20 min, irradiação para MSE, sudorese fria, náuseas, padrão em crescendo/mudança da angina, melhora incompleta com repouso, palidez, múltiplos fatores de risco) → ECG ≤ 10 min (já feito: sem supra), AAS 150–300 mg mastigado, nitrato SL (se PA permitir), sem O₂ (SpO₂ 97%), monitorizar, acesso venoso, SAMU para serviço de emergência (troponina e estratificação).</p>
+  <h3>A-D3 — Dislipidemia: meta e escada</h3>
+  <p class="small">IAM + DM + HAS = extremo (meta LDL &lt; 40; não-HDL &lt; 70). LDL (Friedewald) = 196 − 42 − 24 = 130 → fora. Atorvastatina 80 já é máxima → + ezetimiba; risco extremo → iPCSK9 (SBC 2025: tripla).</p>
+  <h3>C-D1 — Asma: etapa pela frequência</h3>
+  <p class="small">Etapa 3 (despertar semanal) → MART com CI-formoterol em dose baixa (budesonida-formoterol 200/6 µg 1–2 inalações 2x/dia + alívio com o mesmo inalador); nunca SABA isolado. Nota: se considerar só a frequência diurna (3x/semana), etapa 2.</p>
+  <h3>C-D2 — Dislipidemia: muito alto risco</h3>
+  <p class="small">Muito alto risco (doença coronariana com stent, DM, ≥ 65 anos) → meta &lt; 50; LDL 92 fora → associar ezetimiba (rosuvastatina 40 já é máxima); iPCSK9 se persistir fora. Conferir categoria (cap. 8).</p>
+  <h3>C-D3 — Neurossífilis</h3>
+  <p class="small">Neurossífilis (tabes/paralisia geral: ataxia, pupilas lentas, confusão) → punção lombar (VDRL no líquor, células, proteínas) para confirmar; medidas: notificar, testar HIV e outras IST, convocar e tratar parcerias; seguimento com VDRL/LCR.</p>
+  <h3>B-D1 — Dislipidemia: extremo com DRC</h3>
+  <p class="small">IAM + DM + DRC 3b + 66 anos = extremo (meta &lt; 40); LDL 78 fora em atorvastatina 80 + ezetimiba → associar iPCSK9; atorvastatina sem ajuste renal (rosuvastatina teria teto de 10 mg só com TFG &lt; 30).</p>
+  <h3>B-D2 — FA: INR subterapêutico</h3>
+  <p class="small">INR 1,6 = subterapêutico por esquecimento (meta 2–3) → reforçar adesão, não aumentar a dose por reflexo, repetir INR; considerar trocar para ACOD (TFG 62 permite). Longo prazo: anticoagulação oral contínua (CHA₂DS₂-VASc 5; HAS-BLED 2 não contraindica), sem somar antiagregante na DAOP estável; DAOP: estatina de alta intensidade, caminhada supervisionada, controle de HAS/DM; cilostazol com cautela (sangramento).</p>
+  <h3>B-D3 — Asma + DPOC</h3>
+  <p class="small">Asma não controlada (4/4 critérios); etapa atual 3 (budesonida 400 µg/dia = dose baixa + LABA) → subir para etapa 4 (MART dose média), manter CI (obrigatório na sobreposição asma-DPOC; eosinófilos 340 favorecem), considerar LAMA (tripla); não farmacológico: parar de fumar (prioridade), vacinas, reabilitação, técnica/adesão; reavaliar em ~4 semanas.</p>
+</section>
+
+<section class="page-break">
+  <h1 class="sec">Simulado-relâmpago</h1>
+  <p class="small muted">15 perguntas curtas, temas embaralhados (intercalação). Responda sem olhar; confira no rodapé.</p>
+  <ol class="small">
+    <li>Paciente com TSH suprimido em uso de levotiroxina 200 µg e taquicardia: conduta?</li>
+    <li>ITB 0,55 com dor em repouso no pé: conduta?</li>
+    <li>Grupo GOLD de quem teve 1 exacerbação moderada?</li>
+    <li>Exame inicial na suspeita de TB pulmonar?</li>
+    <li>HAS-BLED 3: contraindica anticoagular?</li>
+    <li>VDRL 1:16, úlcera genital indolor: tratamento?</li>
+    <li>Mulher com cistite não complicada: nitrofurantoína por quantos dias?</li>
+    <li>SCA: O₂ com SpO₂ 96%?</li>
+    <li>HBsAg −, anti-HBc −, anti-HBs +: interpretação?</li>
+    <li>Exame para oxiúro?</li>
+    <li>Meta de LDL no risco muito alto?</li>
+    <li>SRAG com 4 dias de sintoma: dar oseltamivir?</li>
+    <li>Asma: alívio com SABA isolado é aceitável?</li>
+    <li>D-dímero positivo no pós-operatório confirma TVP?</li>
+    <li>HIV com CD4 &lt; 200: profilaxia?</li>
+  </ol>
+  <div class="answers">
+    <b>Respostas:</b> (1) reduzir a dose. (2) isquemia crítica → vascular com urgência. (3) E. (4) TRM-TB. (5) não. (6) benzatina 2,4 MUI DU. (7) 5. (8) não. (9) vacinado. (10) fita gomada. (11) &lt; 50 mg/dL. (12) sim. (13) não. (14) não. (15) SMX-TMP.
+  </div>
+</section>
+
+<section class="page-break">
+  <h1 class="sec">Glossário de siglas</h1>
+  <p class="small muted">Siglas usadas no texto, por extenso.</p>
+  <table class="small">
+    <tr><th style="width:12%">Sigla</th><th>Significado</th><th style="width:12%">Sigla</th><th>Significado</th></tr>
+    <tr><td>AAS</td><td>ácido acetilsalicílico</td><td>LABA</td><td>β2-agonista de longa ação</td></tr>
+    <tr><td>ACOD</td><td>anticoagulante oral direto</td><td>LAMA</td><td>antimuscarínico de longa ação</td></tr>
+    <tr><td>AI</td><td>alta intensidade (estatina)</td><td>LCR</td><td>líquido cefalorraquidiano</td></tr>
+    <tr><td>ALT/TGP</td><td>alanina aminotransferase</td><td>MAC</td><td>complexo <i>Mycobacterium avium</i></td></tr>
+    <tr><td>APRI</td><td>índice AST/plaquetas</td><td>MART</td><td>terapia de manutenção e alívio</td></tr>
+    <tr><td>APS</td><td>Atenção Primária à Saúde</td><td>mMRC</td><td>escala de dispneia (modified MRC)</td></tr>
+    <tr><td>AST/TGO</td><td>aspartato aminotransferase</td><td>PAC</td><td>pneumonia adquirida na comunidade</td></tr>
+    <tr><td>AVC</td><td>acidente vascular cerebral</td><td>PAAF</td><td>punção aspirativa por agulha fina</td></tr>
+    <tr><td>BD</td><td>broncodilatador</td><td>PCDT</td><td>Protocolo Clínico e Diretrizes Terapêuticas</td></tr>
+    <tr><td>CAT</td><td>COPD Assessment Test</td><td>PEP</td><td>profilaxia pós-exposição</td></tr>
+    <tr><td>CCS</td><td>classe de angina (Canadian CV Society)</td><td>PrEP</td><td>profilaxia pré-exposição</td></tr>
+    <tr><td>CI</td><td>corticoide inalatório</td><td>PT</td><td>prova tuberculínica</td></tr>
+    <tr><td>CRB-65</td><td>escore de gravidade da PAC</td><td>PTU</td><td>propiltiouracila</td></tr>
+    <tr><td>CURB-65</td><td>escore de PAC (com ureia)</td><td>RAC</td><td>relação albumina/creatinina</td></tr>
+    <tr><td>CV</td><td>carga viral</td><td>RHZE/RIPE</td><td>rifampicina, isoniazida, pirazinamida, etambutol</td></tr>
+    <tr><td>DAOP</td><td>doença arterial obstrutiva periférica</td><td>SABA</td><td>β2-agonista de curta ação</td></tr>
+    <tr><td>DM</td><td>diabetes mellitus</td><td>SAE</td><td>Serviço de Assistência Especializada</td></tr>
+    <tr><td>DPOC</td><td>doença pulmonar obstrutiva crônica</td><td>SAMA</td><td>antimuscarínico de curta ação</td></tr>
+    <tr><td>DRC</td><td>doença renal crônica</td><td>SAMU</td><td>Serviço de Atendimento Móvel de Urgência</td></tr>
+    <tr><td>DTG</td><td>dolutegravir</td><td>SG</td><td>síndrome gripal</td></tr>
+    <tr><td>ECG</td><td>eletrocardiograma</td><td>SIVEP</td><td>Sist. de Inf. de Vigilância Epidemiológica (Gripe)</td></tr>
+    <tr><td>ESBL</td><td>betalactamase de espectro estendido</td><td>SMX-TMP</td><td>sulfametoxazol-trimetoprima</td></tr>
+    <tr><td>ETE</td><td>ecocardiograma transesofágico</td><td>SRAG</td><td>síndrome respiratória aguda grave</td></tr>
+    <tr><td>FA</td><td>fibrilação atrial</td><td>TARV</td><td>terapia antirretroviral</td></tr>
+    <tr><td>GINA</td><td>Global Initiative for Asthma</td><td>TDF/3TC</td><td>tenofovir / lamivudina</td></tr>
+    <tr><td>GOLD</td><td>Global Initiative for COPD</td><td>TEP</td><td>tromboembolismo pulmonar</td></tr>
+    <tr><td>HAS</td><td>hipertensão arterial sistêmica</td><td>TFG</td><td>taxa de filtração glomerular</td></tr>
+    <tr><td>HBsAg</td><td>antígeno de superfície do HBV</td><td>TI-RADS</td><td>classificação de nódulos tireoidianos</td></tr>
+    <tr><td>HBeAg</td><td>antígeno "e" do HBV</td><td>TR</td><td>teste rápido</td></tr>
+    <tr><td>HF</td><td>história familiar; hipercolest. familiar</td><td>TRAb</td><td>anticorpo antirreceptor de TSH</td></tr>
+    <tr><td>HIV</td><td>vírus da imunodeficiência humana</td><td>TRM-TB</td><td>teste rápido molecular para TB</td></tr>
+    <tr><td>IC</td><td>insuficiência cardíaca</td><td>TSH</td><td>hormônio tireoestimulante</td></tr>
+    <tr><td>IGRA</td><td>ensaio de liberação de interferon-γ</td><td>TTR</td><td>tempo na faixa terapêutica</td></tr>
+    <tr><td>ILTB</td><td>infecção latente por tuberculose</td><td>TVP</td><td>trombose venosa profunda</td></tr>
+    <tr><td>INR</td><td>razão normalizada internacional</td><td>VDRL</td><td>Venereal Disease Research Laboratory</td></tr>
+    <tr><td>iPCSK9</td><td>inibidor da PCSK9</td><td>VEF₁</td><td>volume expiratório forçado no 1º segundo</td></tr>
+    <tr><td>iSGLT2</td><td>inibidor do SGLT2</td><td>CVF</td><td>capacidade vital forçada</td></tr>
+    <tr><td>ITB</td><td>índice tornozelo-braço</td><td>IVC</td><td>insuficiência venosa crônica</td></tr>
+    <tr><td>ITU</td><td>infecção do trato urinário</td><td></td><td></td></tr>
+  </table>
+</section>
+
+</body></html>

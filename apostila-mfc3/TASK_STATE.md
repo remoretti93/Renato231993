@@ -3,30 +3,31 @@
 Atualizado: 08/12/2026 · Branch: claude/eloquent-planck-pxfh9l · Repo: Renato231993
 
 ## Objetivo
-Gerar `MFC3 Revisao de prova.pdf` (≤ 85 p. A4) a partir do documento-mestre, seguindo as 5 etapas do prompt. Fonte única de conteúdo: `MFC3_Documento-mestre_da_revisao.md` (regra 2: não inventar dose/corte/valor/ref).
+Gerar a apostila (≤ 85 p. A4) a partir do documento-mestre. Fonte única: `fonte/MFC3_Documento-mestre_da_revisao.md` (regra 2: não inventar dose/corte/valor/ref).
 
-## Toolchain (decidida)
-- Render: **WeasyPrint 70.0** (HTML + CSS paged media). `python3 build.py <in.html> <out.pdf>`
-- QA visual: `pdftoppm -png -r 110 <pdf> build/pg`
-- Ciência (verificação, sem alterar o corpo): conectores PubMed/Arca.
+## Toolchain
+- Render: WeasyPrint 70.0 — `python build.py <in.html> <out.pdf>`.
+- Montagem: `python assemble.py` → `apostila.html` (partes fixas em `parts/` + capítulos em `caps/`, na ordem).
+- QA visual: `pdftoppm -png`. Mapa de páginas: outline do PDF (bookmarks em h1.sec/h2) e marcador "neste cap".
 
-## Arquivos
-- `style.css` — identidade visual (seção 1 do documento-mestre). Pronto.
-- `sample.html` — amostra Etapa 2 (capa, sumário + Como estudar, Cap. 1 Asma com Fluxogramas 1‑1 e 1‑2, página de divergências). Pronto.
-- `build.py` — renderizador. Pronto.
-- `sample.pdf` — amostra renderizada (6 p.). Pronto.
+## Estrutura de arquivos
+- `style.css` — identidade visual enxuta (padrão v28: caixas pastel + rótulo versalete + filete lateral; tabelas só filetes horizontais).
+- `caps/cap01.html … cap15.html` — 15 capítulos (cap01 = amostra aprovada; cap02–15 montados por subagents via skill `montar-capitulo`).
+- `parts/00-capa, 05-sumario, 10-mapa, 15-fatos, 80-diverg, 85-gabarito, 90-simulado, 95-glossario` — partes fixas.
+- `assemble.py`, `build.py` — montagem e render.
+- `apostila.html` / `apostila.pdf` — **50 páginas**, entregue.
+- Skills: `.claude/skills/montar-capitulo` (contrato HTML), `ponderar-divergencia`; agents `montador`/`ponderador-divergencias`.
 
 ## Progresso
-- [x] Etapa 1 — leitura e plano (15 caps, 21 fluxogramas, partes fixas, teto 85 p.)
-- [x] Verificação científica dos fatos-âncora do Cap. 1 (SABINA PMID 31949111; Beasley PMID 35230437)
-- [x] Etapa 2 — amostra renderizada e conferida visualmente
-- [ ] **AGUARDANDO APROVAÇÃO DA AMOSTRA** (checkpoint do prompt)
-- [ ] Etapa 3 — montar os 15 capítulos + partes fixas
-- [ ] Etapa 4 — passada de arte
-- [ ] Etapa 5 — conferência final (≤85 p., 21 fluxogramas, 29 divergências, 51 questões, amostrar 15 doses)
+- [x] Etapa 1 — leitura e plano.
+- [x] Etapa 2 — amostra aprovada (estilo enxuto v28).
+- [x] **Etapa 3 — 15 capítulos + partes fixas montados e renderizados (50 p.).**
+- [x] Conferência automática: 50 p. ≤ 85 · 21 fluxogramas · 29 divergências · 51 questões · todos os caps com abertura/fluxograma/caso/pegadinha/autoteste · sumário com páginas reais.
+- [ ] Etapa 4 — passada de arte fina (reduzir páginas sub-preenchidas; equilibrar colunas de alguns fluxogramas).
+- [ ] Etapa 5 — revisão de conteúdo humana (conferir fidelidade clínica dos caps gerados por subagent) + resolver pendências com ciência.
+
+## Pendências (marcadas "pendente" no texto, a confirmar com ciência)
+repetir ivermectina em 14 dias; clopidogrel na SCA pela APS/SAMU; encaminhar varizes "a partir de C3"; dose de flebotônico; texto original da GOLD 2027; nitazoxanida/tinidazol fora da RENAME; rosuvastatina máx. 10 mg com TFG < 30 marcada "[verif.]" no cap. 8.
 
 ## Próximo passo exato
-Ao aprovar: montar `caps.html` do Cap. 2 (DPOC) ao 15 (Parasitoses) reusando `style.css`, mais partes fixas (Mapa de recorrência, 40 fatos, gabarito das 51, simulado, glossário). Numerar o sumário em 2 passadas.
-
-## Pendências a resolver com ciência (lista do documento-mestre)
-repetir ivermectina em 14 dias; eosinofilia ausente na hiperinfecção; clopidogrel na SCA pela APS/SAMU; encaminhar varizes "a partir de C3"; dose de flebotônico; texto da GOLD 2027; nitazoxanida/tinidazol fora da RENAME. (Marcar "pendente" se não confirmar.)
+Revisão humana de conteúdo (caps 2–15) e Etapa 4 (arte): algumas páginas de abertura ficam sub-preenchidas porque caixas grandes com `break-inside:avoid` pulam de página — ajustar quebra/ordem para subir a ocupação ≥ 60%.

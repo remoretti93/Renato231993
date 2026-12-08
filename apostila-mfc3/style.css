@@ -63,7 +63,7 @@ b,strong{ font-weight:700; }
 }
 
 /* ---------- Títulos de seção ---------- */
-h1.sec{ font-size:21pt; color:var(--marinho); margin:0 0 .5rem; }
+h1.sec{ font-size:21pt; color:var(--marinho); margin:0 0 .5rem; bookmark-level:1; }
 h2{ font-size:14pt; color:var(--marinho); margin:1rem 0 .35rem; border:0; }
 h3{ font-size:12pt; color:var(--marinho); margin:.6rem 0 .25rem; }
 
@@ -75,7 +75,7 @@ h3{ font-size:12pt; color:var(--marinho); margin:.6rem 0 .25rem; }
   font-weight:700; font-size:22pt; display:flex; align-items:center; justify-content:center;
 }
 .chap-title{ font-family:"Liberation Sans",Arial,sans-serif; font-weight:700;
-  font-size:20pt; color:var(--marinho); line-height:1; }
+  font-size:20pt; color:var(--marinho); line-height:1; bookmark-level:1; }
 .stars{ color:#b8860b; font-size:13pt; letter-spacing:2px; margin-left:auto; }
 .cards{ display:flex; gap:10px; margin:.25rem 0 .6rem; }
 .card{ flex:1; border:0; border-radius:6px; padding:7px 10px;
@@ -102,8 +102,8 @@ h3{ font-size:12pt; color:var(--marinho); margin:.6rem 0 .25rem; }
 .box-diverg{ background:#FBF2E1; border-left-color:#b07a28; } .box-diverg .lbl{ color:#92400e; }
 
 /* ---------- Tabelas ---------- */
-table{ width:100%; border-collapse:collapse; margin:.5rem 0; font-size:10.5pt;
-  break-inside:avoid; }
+table{ width:100%; border-collapse:collapse; margin:.5rem 0; font-size:10.5pt; }
+tr{ break-inside:avoid; }
 th{ background:var(--marinho); color:#fff; font-family:"Liberation Sans",Arial,sans-serif;
   text-align:left; padding:5px 8px; font-size:10pt; }
 td{ border:0; border-bottom:1px solid #dde4ef; padding:5px 9px; vertical-align:top; }
